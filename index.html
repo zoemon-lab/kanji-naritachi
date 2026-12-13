@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>カンジナリタチ｜漢字の成り立ちを、絵から字に変わるアニメーションで見る</title>
+<meta name="description" content="小学校で習う漢字1026字（1〜6年）の成り立ちを、学年ごとに見られます。象形・指事は もとの絵→むかしの字→今の字、会意・形声は部品が合体するアニメ。書き順、あてっこ、仕分けゲーム、部首の変身、授業プレイリスト、プリント印刷、読み上げつき。">
+<meta name="theme-color" content="#b45309">
+<meta property="og:title" content="カンジナリタチ｜漢字の成り立ちを、絵から字に変わるアニメーションで見る">
+<meta property="og:type" content="website">
+<meta property="og:description" content="小学校で習う漢字1026字（1〜6年）の成り立ちを、学年ごとに見られます。象形・指事は もとの絵→むかしの字→今の字、会意・形声は部品が合体するアニメ。書き順、あてっこ、仕分けゲーム、部首の変身、授業プレイリスト、プリント印刷、読み上げつき。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="カンジナリタチ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#b45309}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.kfont{font-family:"YuKyokasho","Yu Kyokasho","Klee","Hiragino Mincho ProN",serif}
+.nt{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:14px;align-items:start}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pkh{grid-column:1/-1;font-size:12px;font-weight:800;margin-top:6px;display:flex;align-items:center;gap:6px}
+.pkh i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pk{font-size:22px;line-height:1.3;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 0;text-align:center}
+.pk.on{border-color:var(--a);background:var(--a3)}
+.stagebox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage{width:100%;max-width:560px;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fffdf8;box-shadow:var(--shadow);border:1px solid #e7dccb;position:relative}
+.stage svg{width:100%;height:100%;display:block}
+.cap{font-size:22px;font-weight:800;text-align:center;min-height:2.7em;line-height:1.35;max-width:560px}
+.cap small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.steps button{padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+.steps button.on{border-color:var(--a);background:var(--a);color:#fff}
+.steps button.done{border-color:var(--a);color:var(--a2)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ctl .btn{font-size:16px}
+.tyb{display:inline-block;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800}
+.info h2{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.info .bigk{font-size:64px;line-height:1}
+.info .ck{white-space:normal;align-items:flex-start;display:flex;gap:6px}
+.info dl{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.info dt{color:var(--muted);font-size:13px}
+.info dd{margin:0;font-weight:700}
+.nk{display:flex;flex-wrap:wrap;gap:6px}
+.nk span{border:1px solid var(--line);border-radius:10px;padding:3px 8px;background:var(--card)}
+.nk b{font-size:22px;margin-right:4px}
+.hidek{filter:blur(14px);opacity:.5}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;box-shadow:var(--shadow)}
+.lc .tri{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:2px}
+.lc .tri.two{grid-template-columns:2fr auto 1fr}
+.lc svg{width:100%;aspect-ratio:1;display:block;border-radius:10px;background:#fffdf8;border:1px solid #eee3d2}
+.lc .ar{color:var(--muted);font-weight:900}
+.lc p{margin:6px 0 0;font-size:13px}
+.qbox{max-width:640px;margin:0 auto;text-align:center}
+.qimg{width:min(70vw,300px);margin:8px auto;border-radius:16px;overflow:hidden;border:1px solid #e7dccb;background:#fffdf8}
+.qimg svg{width:100%;display:block}
+.qopts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.qopts button{font-size:40px;padding:8px 0;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.qopts button.tx{font-size:18px;font-weight:800;padding:14px 0}
+.qopts button.pic{padding:4px}
+.qopts button.pic svg{width:100%;display:block;border-radius:10px}
+.qopts button.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 15%,var(--card))}
+.qopts button.ng{border-color:var(--r);background:color-mix(in srgb,var(--r) 15%,var(--card))}
+.qmsg{font-size:22px;font-weight:900;min-height:1.6em;margin-top:8px}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--a)}
+.gq{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gq .stage{max-width:520px}
+.ghead{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.pts{font-size:28px;font-weight:900;color:var(--a)}
+.gans{font-size:30px;font-weight:900;text-align:center;min-height:1.4em}
+.gans .kfont{font-size:64px;line-height:1;vertical-align:middle;margin:0 6px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+@media(max-width:1060px){.nt{grid-template-columns:170px minmax(0,1fr)}.info{grid-column:1/-1}.pk{font-size:21px}}
+@media(max-width:640px){.nt{grid-template-columns:minmax(0,1fr)}.nt>*{min-width:0}.picker{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.pk{font-size:19px;min-width:0}.steps button{padding:5px 8px;font-size:12px}.qopts{grid-template-columns:repeat(2,1fr)}}
+body.present header.top,body.present nav.tabs,body.present footer,body.present .picker,body.present .info,body.present .zm-badge,body.present .noP{display:none!important}
+body.present .wrap{max-width:none;padding:8px}
+body.present .nt{display:block}
+body.present .stage{max-width:min(94vw,calc(100vh - 210px))}
+body.present .gq{max-width:none}
+body.present .cap{font-size:30px;max-width:none}
+body.present .cap small{font-size:18px}
+.gbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.gbar .chip{font-size:14px;padding:4px 11px}
+.picker{max-height:calc(100vh - 170px);overflow:auto;align-content:start;padding-right:2px}
+.pk.pl{color:#57534e;background:#fafaf9}
+.gb{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:11px;font-weight:800;color:var(--muted);vertical-align:middle}
+.kbs{display:flex;flex-wrap:wrap;gap:4px}
+.kb{font-size:21px;line-height:1.2;min-width:34px;padding:2px 4px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.plbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--a3);border:1px solid var(--line);border-radius:14px;padding:6px 10px;margin-bottom:10px}
+.pls{display:flex;gap:3px;flex-wrap:wrap;flex:1}
+.pls button{font-size:22px;line-height:1.2;min-width:34px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.pls button.on{border-color:var(--a);background:var(--a);color:#fff}
+.plnav{display:flex;align-items:center;gap:6px}
+.pld{margin-top:8px}.pld summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--a2)}
+.bupk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk.bu{font-size:22px;display:flex;align-items:center;justify-content:center;gap:2px}
+.pk.bu small{font-size:12px;color:var(--muted)}
+.lc .tri.one{grid-template-columns:1fr;max-width:120px}
+.list.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.sortbins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.sortbins>*{border:3px solid;border-radius:16px;padding:8px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:110px}
+.sortbins b{font-size:20px}.sortbins small{font-size:11px;color:var(--muted);line-height:1.3}
+.sbin:not([disabled]):hover{transform:translateY(-2px)}
+.sin{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:4px}
+.sin i{font-style:normal;font-size:22px;cursor:pointer;padding:0 2px;border-radius:5px}
+.sin i.ng{color:var(--r);background:color-mix(in srgb,var(--r) 12%,transparent)}
+.sortbins.demo>*{min-height:0}
+.scard{font-size:140px;line-height:1.1;margin:6px auto;width:200px;border-radius:20px;background:#fffdf8;border:2px solid #e7dccb;box-shadow:var(--shadow);transition:.2s}
+.scard.okc{border-color:var(--g);background:color-mix(in srgb,var(--g) 10%,#fff)}
+.scard.ngc{border-color:var(--r);background:color-mix(in srgb,var(--r) 10%,#fff)}
+.pkinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pkinds button{text-align:left;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.pkinds button.on{border-color:var(--a);background:var(--a3)}
+.pkinds small{color:var(--muted);font-size:12px}
+@media(max-width:640px){.sortbins{grid-template-columns:repeat(2,minmax(0,1fr))}.scard{font-size:100px;width:150px}.picker{max-height:220px}.pkinds{grid-template-columns:1fr}.bupk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.present .gbar,body.present .plbar .noP{display:none!important}
+body.present .scard{font-size:200px;width:280px}
+.exitp{display:none}
+body.present .exitp{display:inline-flex}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">山</div><div>カンジナリタチ<small>漢字の成り立ち</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <script src="kanji-data.js"></script>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">成り立ちには諸説あります。ここでは代表的な説を紹介しています。「むかしの字」は甲骨文字などをもとに、わかりやすくかきなおした形です。字形・書き順のデータは <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>（© Ulrich Apel, CC BY-SA 3.0）をもとにしています（字形データは CC BY-SA）。学年は学年別漢字配当表（2020年度〜）、読みは常用漢字表によります。データ（クイズの記録など）はこの端末の中だけに保存されます。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,UklGRk4MAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSJ4CAAABCjm2bauN9P+33NwTYO5hVNjcMfMIymMpmEGl1SF3zswQFWVclVn6WgtM0m0I73svIhxIkho3uxBURJJzh0Mv4KgMiXekHTgzPv3gw8JmXtAWPjyYHj9zICHpLbhG2RKSh65NPl9J84G0lee8dsiRQRuDV0ce7TxZz0tmKSOrIDOjlNQnnaOObPlGRolj+9LsRi6SdrMoQ5CZmohszF5qOyb1D1rknntvSk+/+4a7q3S80T2ONW/jg2vf/Va+GVFGJi0T+Xa37YKv13vueTlfaiJN5Pm5Gp1e3cGZ3lGdAz1Y1zUDeXUuzyg1k5Q5dQy1TNs9UXilAZrIxG5qDXrqRR9vA84XNrIkHJvLu9IYVeaMyYh6dbPftGZmbepI0uL1tNRmxeh0hPGNNGZ5w2S0G0MPlVcqCiBXnA6pY1ulIsiWDSWBJ5byQiFElnSIL7iXXa+K3UBoogx+sG8q7woMVTjQpbxcKpJwgHjuW4pEArm0z7O/nemdhDNH+xrl6VgomFD7iA873uQZGiimwffau1Ufmutuj/Hc+ztmeGD8rZ5Ve6+0iEarxm//WFpE83G7r9gLeaGQIlqawPvRMGHUwiM8vJVHTFC2DruQsFOdjTlZmXg+Q4aS7uCGRFRQ9KDjtepq1MXmOCFdXKgYk+fYN5bsX5aIC4ruP5MKNO1MR6DFRKfRMf0AHQ8+5EQGxRbRYZvoMPnvJ/4U/I3wv9f4v0v4v6v4/wv4/2v4/8v4cQV8XPQHxHX4cSl+XI2fF+DnNfB5GX5eiZ4X/wF5PX5dAr6ugl8Xgq9rwdfl8OuK8HVR+Loufl0avq4O3xeA72vA92Xg+0rwfTH4vh58XxK+rwrfF4bva6P35eHPFaCfi4A/14F+LuVPPlcDfy6IVlA4IIoJAAAwJgCdASpgAGAAPmEkj0UkIiEZyjUkQAYEs4BncmxsolgDeEsAv+wDwd71/N3DKxr9bOpf3Xvn8Ah3faBd5u+1/1fQ/65eaj6W/6LwmfvH+69gT+hf3f/o/dH8sGix6n/7/uF/zP+t/8P1uOpL/XFp7+BBE5n9PeAYmIH4LZCtKE199dUD1yODZb9PhS3Qd0HYRjATogY/eZCvX3sWRoaGq1mAJqbjo2zR93KRo7rof4QJeVwypsmbO0Dg1nDlDwtwgOXWmH7ZOaeDsrJC6zgTfr1j/Er3x3UvxGMcVYFPYQBGpeFs9lroQ8pJur/1ZUBRA4tzNAPex3ISav7SwnWUGzYrfj1uYbmeJi5dArSdZA8T5Egp4l0RkNqkp8WhOAPWhsSYejDwLhmxc6AEDBvt3jIkoxcO6umLwAD+/8MKaP/mId36NBGjkcTxJYe8V6tJknlKV4+WZB5ZgagF/0kSqKyWnAVWySb0B18t8nz2wvhvpU9MJJls6gLWxzzihVh11Ar36YC+LpOpRScMttF+D0IVBSrVsFJrutM9+fN+wYeUHf8I+CuGyK28CgskeHZMVvY+6+fcA7JGjmFYofuLd2dq0747lQc64WYnIhVQj63sQRGUUqwtf4FRMkEPsfgieXObpvJTQ9ofpmsxRxGqeotkQV+Dp69pW+fhWnxvqsbo54isQFnS4mgwnXNp3BN7W6MZQ+bU0Txli7JuAqAKfAXDEolxXgFmQPO3aNTpUglAmaEXg2wXror+9+to+QFyqE27oCX3dWELMoPzIHz1bl4HVA3z/EOHNo//EpAHTbs8QpSMy7ZlExUBAquxLypK1jzUyvkZ7Fm6s5gZIzZYMLKvzBtx1Rgx0we110ZF3WL8RSxmWf+Dt9QPB5GVNOx57KXdL671tVpD8WZ6igu2/+xMxqbb0pqN6gpKESFLHMc/79V+EXDMSdf+XwMOeo1Ije+4Ve2R7jl547/+mhy7sFKFH55wXOz58uBoce47OT23ldLJK6d5hucZPtBHk1U0tko8L+UoCVvQSfvcc3zHLlfDyldciqNM1Kazjxfje9rNrgI13MAJOVZPzE4KGSD8UabSXRT/TJZzFNN8+K5GVf/s4cMbFhZr21FO3IbKyeAZhUrmK1Y25VdW+bicacjaBZ+yDjZl/zNnun6jF6Zlpw2zYPsq5ATOj0FNlAHIGbsEU8SWLiFxfdPp7jlKKMfbbGydBK+u/vTcT+AlvaLdTrjcIoz29ViTis3o8WQfFdtJvPA3TRTy0PTcG2aNWV/vjn8AvSKuM75MwrFtP0f8U/oiXSWq44GzQwf6BzU8O3A4XMOGxQJlrJXtzHMzWVpt0FBH4FlFoWgBz99uUxS7kdm3x8ZaGWBwI0II8HOMTSIlZLm4oQN8x3EgvZbgxsOeTZF0aj5d3/0XEwQHo3s5DDFkw/qD2JodGocQAbIiaVAu8PhH1Z6kewu0fDinxHP8RMEv+q6iHNNT8ktYzC+0WdtInsibdDvVTcmSlgdmGvUa1624wDr0lnngYkedJ7ImaRqVjleeb+oJK/YwLT5CNrvNyMyKuWmlOEfKgI9iriuNpclVPYhocaf60hfW+hbjZDPl9QU1gECeyGxrw3EYdRIo4GQFG5irBywEu0IrZO0Zh35hAgue7o/Zt6yJr62NqV/jgi7mLA40SId9kTixsqJAgVJ35l0Jrc1bcZiI6JgJpXmSDWu0ntK0ZYq0qP5z8UFgP8GFEQfViXdL8dWbfpldOR08TQBKobxMRbmZZeUpdbmZusxu4idAnZksosmMaE1avSx0EDvYXS594MDS6bDPTO2EaIgraF1FA0dbYgtXUxV1YKJ03Ffp2V0p+EW7Ium/ePxp+3+bDoMbuSXZhlCN/3hmeKpIqsxvuSTPcALlMBNWER06ahExhrk++QtmiLklvb6f3OMiJUWEtjDNoG/FKgN2N4UFrlgMW4FkONWRsKweMyYyAm+ryEGev33GulID+X3VG0aNnkn8nYrxT/niu3vfB6lfXmbm1/dvuNkmf+G0N6UVo4GxM1NZpV6bduyXo1IAbkk4Nb0SC02HfPj7dWWOkVBBHfVY/8XBwDA+qaW24odHkTCGo0d/wgR+X1Ud5t9+b3NjP0bL9ExWwFXSx0bC+5pS220Jflh8OR0W0Iu7ns2UB3pkDopwfLNWFThcXEDmFwHUdxRJWYk/aIAvQMV3Hbc0cA2YI7OnViYMV/IcPijGtqG8NrWHsb1Qx2GH5xvSeIs73BqtOmq0ux/EWvkPwOC1jdQo/DxnOkDiYbLA8egF2+NvbvjekdGwQS0sPie8GQILCyBJ9g0AYHevTn8nvDzhwXg6ZNYWpFxAix+B+yXENJAN6VrdIqa8iWf0A/M5W78x1fFyhd0Crr5fJPY++ZHoULVCIMA3fqxWIC8qJMHzz26r3bpJISUxmg/X9eHYrhq5KvrM6RKehwSmSKc3h1eKtn1qffyd3uKFtFyQJhYx0UxrTjUnEAILmiLU+o04B6Ub+1tnGcyvSbkO3WOGTYHiOE3rak4nF77Ztvk803Dtff0Ii8XPmeF0/DattmMnP2j33NeOGs291W13OgpF+aFJqZW0Zcm5o1F6fHMuXjgMGdp56xD7Zm1Sstbr063pSC0S98rQr/j0a/KLK5Xl6q23soct7EOQ58wJut6mxKg9G/lsZ0zNE3aBl3gJiFO+FVH8oePoahfxuq2AcLH1XfRv+wxzQViJOxbHt7tDBC3hBr2pO2BeS+5j6p8ZQoD5jt6xSc2fg3DQHu4dpI+buIClflrJQufFJ/+fEJ+6nxyYAAWhr3SedwqbjGOtAVB/emj8px4OP3P5Q1d/v1RN+auYE12FeJf2reuc+OQm9ujWA7JPhXU9xNTA4gPKu5wM4cNBH8YhwJWNslMN5Cc6rqS8aPLCpfEeTG3J6xJn/zCntDPGLVjuDHWiJzkYDqPOGL6Jvnv6tbSiqq4QtOzZBJ9nmzfTLWmiG3V38a/qNn/cwg4LRit/1yqrQSDGJxwZ5OFmxSuS35Je0W0rl17M9J3I3IDLTDTdKTjgHsqwnPrE0Ji/VQ5eYDk7pCDO9U9XjgA3gWL4GOw4L9ajf258u4LyYAE+3FEa7TRkrraUQMF9Xg2lqrSvCe/J3Udn/P7qB2I2ojf7Rng2B7RInC84vHYO8NWkD7gs/30ClxPfk9jI+Vu8u5VEGK18F0qvzpsDVCE+bSkRj/5eLW3AyBVY2iCf+IeAMsu95zkqYK55T3zamAA=';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+const KEY='kanji-naritachi.v1';
+const TY={sho:{n:'象形文字',s:'ものの 形から できた字',c:'#b45309',st:['もとの形','線でなぞる','むかしの字','今の字','書き順']},
+ shi:{n:'指事文字',s:'形の ない ことを、しるしで 表した字',c:'#be123c',st:['もとの形','しるし','むかしの字','今の字','書き順']},
+ kai:{n:'会意文字',s:'字と 字を 合わせて、新しい 意味を 表した字',c:'#15803d',st:['部品','合体','今の字','書き順']},
+ kei:{n:'形声文字',s:'意味を 表す 部分 ＋ 音を 表す 部分で できた字',c:'#1d4ed8',st:['部品','合体','今の字','書き順']},
+ etc:{n:'その他',s:'成り立ちに いくつかの 説が ある字など',c:'#78716c',st:['今の字','書き順']}};
+const TORD=['sho','shi','kai','kei','etc'],T4=['sho','shi','kai','kei'];
+// ---- 字のデータ（座標は0〜100の折れ線。old＝むかしの字、now＝今の字。1画ずつ対応させてあるので線がそのまま形を変える）
+// old：{c:1,p:[]} はなめらかな曲線、null はむかしの字になく今の字で出てくる画。mk＝しるしの画（赤）。rot＝むかしの字の向き
+// parts（会意・形声）：今の字の画を書き順どおりに部品で区切る。from があればその字の形から飛んでくる
+const RAW={
+ '山':{t:'sho',on:'サン',kun:'やま',f:'三つの みねが ならぶ 山',d:'山の みねが 三つ ならんだ 形から できた字です。まん中の 高い みねと、左右の みねを 表しています。',w:['山のぼり','火山','富士山'],nk:[['岩','山＋石'],['島','山＋鳥（の形をかえたもの）']],
+  old:[[35,80,50,15,65,80],[34,80,22,44,10,82,90,82],[66,80,78,44,90,82]],now:[[50,12,50,80],[20,35,20,82,80,82],[80,35,80,82]]},
+ '川':{t:'sho',on:'セン',kun:'かわ',f:'岸の あいだを 流れる 水',d:'水が 流れて いく ようすから できた字です。外の2本を 両がわの 岸、まん中を 流れと 見る 説も あります。',w:['小川','川原','天の川'],nk:[['州','川の 中の 島（中す）']],
+  old:[{c:1,p:[26,10,20,30,28,50,20,70,24,90]},{c:1,p:[50,16,44,33,52,50,46,67,50,84]},{c:1,p:[76,10,70,30,78,50,72,70,76,92]}],now:[[25,15,25,55,15,85],[50,25,50,75],[78,12,78,88]]},
+ '日':{t:'sho',on:'ニチ・ジツ',kun:'ひ・か',f:'まるく かがやく 太陽',d:'まるい 太陽の 形から できた字です。まん中の 点（今の字では 中の 横線）は、太陽の かがやきや、中身が つまって いることを 表すと いわれます。',w:['日曜日','朝日','三日'],nk:[['明','日＋月　あかるい'],['早','日＋十'],['晴','日＋青']],
+  old:'sun',now:[[28,15,28,88],[28,15,72,15,72,88],[28,50,72,50],[28,86,72,86]]},
+ '月':{t:'sho',on:'ゲツ・ガツ',kun:'つき',f:'夜空に うかぶ 三日月',d:'欠けた 月（三日月）の 形から できた字です。まるい 太陽の「日」と 区別する ために、欠けた 形に したと いわれます。',w:['月曜日','三日月','正月'],nk:[['明','日＋月'],['朝','月が 入った 字']],
+  old:'moon',now:[[30,12,30,60,26,78,15,90],[30,12,72,12,72,82,66,90,58,86],[30,38,72,38],[30,60,72,60]]},
+ '木':{t:'sho',on:'モク・ボク',kun:'き・こ',f:'地面に 立つ 木',d:'地面に 立つ 木の 形から できた字です。上に 広がる 枝と、下に はる 根を 表しています。',w:['大木','木の葉','木曜日'],nk:[['林','木＋木'],['森','木＋木＋木'],['本','木の 根もとに しるし'],['休','人＋木']],
+  old:[[22,15,50,40,78,15],[50,8,50,92],[50,62,28,88],[50,62,72,88]],now:[[12,35,88,35],[50,10,50,92],[48,38,30,62,12,76],[52,38,70,62,90,76]]},
+ '火':{t:'sho',on:'カ',kun:'ひ・ほ',f:'もえあがる ほのお',d:'もえあがる ほのおの 形から できた字です。まん中の 大きな ほのおと、左右の 小さな ほのおを 表しています。',w:['花火','火よう日','火山'],nk:[['秋','禾（いね）＋火'],['炭','山＋灰']],
+  old:[{c:1,p:[26,30,17,52,28,78]},{c:1,p:[74,30,83,52,72,78]},{c:1,p:[50,8,40,40,20,86]},{c:1,p:[50,8,60,40,80,86]}],now:[[22,34,30,52],[80,30,68,50],[52,10,50,52,40,72,14,90],[52,54,70,74,90,90]]},
+ '水':{t:'sho',on:'スイ',kun:'みず',f:'流れる 水と しぶき',d:'流れる 水の 形から できた字です。まん中が 大きな 流れ、左右は 分かれて 流れる 水や しぶきを 表しています。「氵（さんずい）」も 水が 形を かえた ものです。',w:['水よう日','雨水','水泳'],nk:[['氷','水が こおった もの'],['泳','氵（水）＋永']],
+  old:[{c:1,p:[50,8,44,28,56,48,44,68,50,90]},{c:1,p:[34,26,24,42,34,58,24,76]},{c:1,p:[68,22,78,36,68,50]},{c:1,p:[68,58,78,72,70,88]}],now:[[50,8,50,88,42,82],[16,36,40,36,14,76],[80,26,58,46],[56,40,72,66,90,84]]},
+ '目':{t:'sho',on:'モク',kun:'め',f:'人の 目（横から 見た 形）',d:'人の 目の 形から できた字です。むかしは 横向きの 目の 形でしたが、字を たてに ならべて 書く ため、たてに 立てた 形に なりました。',w:['目玉','目ざまし','一年目'],nk:[['見','目＋人の 足'],['首','目と かみの毛の 形']],
+  rot:-90,old:'eye',now:[[28,10,28,90],[28,10,72,10,72,90],[28,36,72,36],[28,62,72,62],[28,88,72,88]]},
+ '口':{t:'sho',on:'コウ・ク',kun:'くち',f:'ひらいた 口',d:'人の 口の 形から できた字です。「口」は、食べる・話すなど 口に かんけいする 字に よく 入って います。',w:['入り口','口ぶえ','人口'],nk:[['名','夕＋口'],['右','手の 形＋口'],['鳴','口＋鳥']],
+  old:[{c:1,p:[18,38,21,58,30,74]},{c:1,p:[18,38,50,30,82,38,79,58,70,74]},{c:1,p:[30,74,50,82,70,74]}],now:[[25,25,25,80],[25,25,75,25,75,80],[25,78,75,78]]},
+ '人':{t:'sho',on:'ジン・ニン',kun:'ひと',f:'横から 見た 立っている 人',d:'横から 見た、立って いる 人の 形から できた字です。前に のびて いるのは うでです。',w:['名人','人気','三人'],nk:[['休','人（イ）＋木'],['体','人（イ）＋本']],
+  old:[{c:1,p:[56,10,50,30,46,56,36,90]},{c:1,p:[50,32,62,48,70,64]}],now:[[50,12,42,48,12,86],[46,42,64,68,88,86]]},
+ '雨':{t:'sho',on:'ウ',kun:'あめ・あま',f:'空から ふる 雨',d:'空（雲）から 雨つぶが ふって くる ようすから できた字です。上の 横線が 空、中の 点が 雨つぶです。',w:['大雨','雨ふり','雨戸'],nk:[['雪','雨が 入った 字'],['雲','雨＋云']],
+  old:[{c:1,p:[10,14,50,8,90,14]},[18,26,18,62],[18,26,82,26,82,62],[50,14,50,58],[30,38,30,48],[30,58,30,68],[68,38,68,48],[68,58,68,68]],
+  now:[[14,12,86,12],[20,28,20,90],[20,28,80,28,80,84,72,90],[50,12,50,64],[32,42,38,50],[32,60,38,68],[62,42,68,50],[62,60,68,68]]},
+ '貝':{t:'sho',on:'―',kun:'かい',f:'海の 貝（タカラガイ）',d:'貝の 形から できた字です。むかしの 中国では、きれいな 貝を お金の かわりに 使いました。そのため「お金」に かんけいする 字に よく 入って います。',w:['貝がら','ほら貝','二まい貝'],nk:[['買','あみ＋貝　お金で かう'],['貯','貝＋宁　ためる']],
+  old:[{c:1,p:[30,10,18,38,30,66]},{c:1,p:[30,10,50,5,70,10,82,38,70,66]},[40,28,60,28],[40,44,60,44],{c:1,p:[30,66,50,72,70,66]},[40,72,26,88],[60,72,74,88]],
+  now:[[28,10,28,68],[28,10,72,10,72,68],[28,28,72,28],[28,46,72,46],[28,66,72,66],[40,70,14,90],[60,72,86,90]]},
+ '子':{t:'sho',on:'シ・ス',kun:'こ',f:'頭の 大きな 赤ちゃん',d:'頭が 大きく、両手を 広げた 赤ちゃんの 形から できた字です。足は おくるみに つつまれて 一本に 見えます。',w:['子ども','男子','様子'],nk:[['字','宀（家）＋子'],['好','女＋子']],
+  old:[{c:1,p:[36,30,34,12,50,6,66,12,64,30,50,36]},{c:1,p:[50,36,50,70,44,90]},{c:1,p:[14,40,50,54,86,40]}],now:[[22,16,76,16,52,38],[52,38,52,88,42,82],[12,54,88,54]]},
+ '女':{t:'sho',on:'ジョ・ニョ',kun:'おんな・め',f:'ひざを ついて すわる 女の人',d:'手を 前で 組み、ひざを ついて すわって いる 女の人の 形から できた字です。',w:['女の子','女王','長女'],nk:[['好','女＋子'],['姉','女が 入った 字']],
+  old:[{c:1,p:[48,8,40,40,56,64,72,86]},{c:1,p:[62,28,52,60,22,88]},{c:1,p:[22,52,46,46,70,42]}],now:[[46,10,26,62,74,84],[66,30,50,72,18,90],[12,46,88,46]]},
+ '手':{t:'sho',on:'シュ',kun:'て・た',f:'指を 広げた 手',d:'指を 広げた 手の 形から できた字です。まん中の たての 線が うで、横の 線が 指を 表しています。',w:['手紙','上手','右手'],nk:[['打','扌（手）＋丁'],['持','扌（手）＋寺']],
+  old:[{c:1,p:[30,16,50,22,70,10]},{c:1,p:[18,36,50,40,82,32]},{c:1,p:[16,58,50,58,84,54]},{c:1,p:[50,10,48,50,52,92]}],now:[[72,10,30,22],[20,36,80,36],[16,58,84,58],[50,16,50,88,42,82]]},
+ '耳':{t:'sho',on:'ジ',kun:'みみ',f:'人の 耳',d:'人の 耳の 形から できた字です。',w:['耳たぶ','早耳','中耳'],nk:[['聞','門＋耳　きく'],['取','耳＋又（手）']],
+  old:[{c:1,p:[24,16,50,8,76,16]},{c:1,p:[24,16,20,50,28,80]},{c:1,p:[36,36,50,32,62,38]},{c:1,p:[36,56,50,54,62,60]},{c:1,p:[76,16,80,50,70,90]},{c:1,p:[22,84,46,92,72,86]}],
+  now:[[14,14,86,14],[28,14,28,80],[28,38,70,38],[28,60,70,60],[70,14,70,92],[12,86,88,72]]},
+ '糸':{t:'sho',on:'シ',kun:'いと',f:'より合わせた 糸の たば',d:'細い 糸を より合わせて たばねた 形から できた字です。下の 3本は、たばの はしです。',w:['毛糸','糸まき','糸電話'],nk:[['紙','糸＋氏'],['線','糸＋泉'],['絵','糸＋会']],
+  old:[{c:1,p:[54,8,40,20,56,30]},{c:1,p:[56,30,38,42,60,52]},[60,48,66,56],[50,58,50,92],[46,64,30,84],[54,64,70,84]],
+  now:[[52,8,34,30,54,38],[66,24,28,58,74,52],[62,42,74,56],[50,56,50,92],[34,66,22,82],[68,66,80,82]]},
+ '竹':{t:'sho',on:'チク',kun:'たけ',f:'ならんで 生える 竹',d:'竹の 枝と 葉が 2本 ならんで いる 形から できた字です。「⺮（たけかんむり）」も 竹が 形を かえた ものです。',w:['竹やぶ','竹馬','竹の子'],nk:[['笛','⺮＋由'],['箱','⺮＋相'],['算','⺮が 入った 字']],
+  old:[{c:1,p:[30,10,22,22,12,34]},{c:1,p:[30,14,40,24,48,32]},{c:1,p:[30,8,32,50,30,92]},{c:1,p:[70,10,62,22,52,34]},{c:1,p:[70,14,80,24,88,32]},{c:1,p:[70,8,72,50,70,92]}],
+  now:[[30,10,14,36],[22,24,46,24],[34,24,34,92],[68,10,54,36],[62,24,88,24],[76,24,76,88,68,84]]},
+ '虫':{t:'sho',on:'チュウ',kun:'むし',f:'頭の 大きな へび',d:'頭の 大きな へび（まむし）の 形から できた字です。のちに、小さな 生き物を まとめて「虫」と いうように なりました。',w:['虫めがね','こん虫','毛虫'],nk:[['虹','虫＋工'],['蚕','天＋虫']],
+  old:[{c:1,p:[30,22,26,36,32,48]},{c:1,p:[30,22,50,12,70,22,68,48]},{c:1,p:[32,48,50,54,68,48]},{c:1,p:[50,54,44,70,56,82,48,94]},{c:1,p:[14,90,36,96,60,90]},[66,80,76,92]],
+  now:[[26,24,26,62],[26,24,74,24,74,62],[26,60,74,60],[50,8,50,84],[14,88,80,80],[70,70,82,88]]},
+ '犬':{t:'sho',on:'ケン',kun:'いぬ',f:'横から 見た 犬',d:'横から 見た 犬の 形を、たてに 立てて できた字です。右上の 点は 耳と いわれます。',w:['子犬','番犬','犬小屋'],nk:[['伏','人＋犬（人の そばに ふせる 犬）']],
+  rot:-90,old:[[64,34,28,38],{c:1,p:[58,8,62,40,60,72,52,92]},[60,64,26,70],[68,10,76,20]],now:[[12,38,84,38],[48,10,44,50,14,86],[48,42,66,68,90,86],[70,14,80,24]]},
+ '車':{t:'sho',on:'シャ',kun:'くるま',f:'上から 見た 車（馬車）',d:'2つの 車輪が ついた 車（馬車）を 上から 見た 形から できた字です。上と 下の 横線が 車輪、まん中の たて線が 車じくです。',w:['電車','自転車','車いす'],nk:[['転','車＋云'],['軽','車＋圣']],
+  old:[{c:1,p:[16,14,50,8,84,14]},[30,30,30,66],[30,30,70,30,70,66],[30,48,70,48],[30,66,70,66],{c:1,p:[16,84,50,90,84,84]},[50,4,50,96]],
+  now:[[14,14,86,14],[24,30,24,66],[24,30,76,30,76,66],[24,48,76,48],[24,64,76,64],[10,80,90,80],[50,6,50,94]]},
+ '田':{t:'sho',on:'デン',kun:'た',f:'あぜ道で 区切られた 田んぼ',d:'あぜ道で 区切られた 田んぼ（畑）の 形から できた字です。',w:['田んぼ','水田','田植え'],nk:[['男','田＋力'],['町','田＋丁'],['畑','火＋田']],
+  old:[{c:1,p:[22,18,20,50,22,84]},{c:1,p:[22,18,50,15,78,18,80,50,78,84]},{c:1,p:[22,50,50,48,78,52]},{c:1,p:[50,16,52,50,50,84]},{c:1,p:[22,84,50,86,78,84]}],
+  now:[[22,18,22,84],[22,18,78,18,78,84],[22,50,78,50],[50,18,50,84],[22,82,78,82]]},
+ '夕':{t:'sho',on:'セキ',kun:'ゆう',f:'夕方の 空に 出る 月',d:'月の 形から できた字です。夕方に 出はじめる 月を 表し、「ゆうがた」の 意味に なりました。「月」と 同じ 形から 分かれた 字です。',w:['夕方','夕日','七夕'],nk:[['名','夕＋口'],['多','夕＋夕']],
+  old:'yu',now:[[46,10,22,50],[38,22,76,22,52,62,18,90],[36,40,58,58]]},
+ '大':{t:'sho',on:'ダイ・タイ',kun:'おお・おお(きい)',f:'手足を 広げて 立つ 人',d:'両手・両足を 大きく 広げて 立つ 人の 形から できた字です。「おおきい」と いう 意味に なりました。',w:['大きい','大人','大切'],nk:[['天','大＋一（頭）'],['太','大＋点']],
+  old:[{c:1,p:[12,44,50,34,88,44]},{c:1,p:[50,8,50,56,22,90]},{c:1,p:[50,56,64,72,78,90]}],now:[[12,38,88,38],[50,10,46,50,14,86],[50,42,68,68,90,86]]},
+ '土':{t:'sho',on:'ド・ト',kun:'つち',f:'地面に もり上げた 土',d:'地面の 上に もり上げた 土の 形から できた字です。',w:['土地','ねん土','土よう日'],nk:[['地','土＋也'],['場','土＋昜']],
+  old:[{c:1,p:[30,76,34,52,50,30]},{c:1,p:[50,30,66,52,70,76]},{c:1,p:[10,82,50,84,90,82]}],now:[[24,46,76,46],[50,14,50,84],[12,84,88,84]]},
+ '石':{t:'sho',on:'セキ・シャク',kun:'いし',f:'がけの 下に ころがる 石',d:'がけ（厂）の 下に ころがる 石（口）の 形から できた字です。',w:['小石','石けん','じ石'],nk:[['岩','山＋石'],['研','石＋幵']],
+  old:[{c:1,p:[12,14,50,12,88,14]},{c:1,p:[40,14,22,56,14,88]},{c:1,p:[40,54,36,72,40,86]},{c:1,p:[40,54,62,48,80,56,80,86]},{c:1,p:[40,86,60,90,80,86]}],
+  now:[[12,16,88,16],[44,16,14,86],[34,50,34,90],[34,50,78,50,78,90],[34,88,78,88]]},
+ // ---- 指事
+ '一':{t:'shi',on:'イチ・イツ',kun:'ひと・ひと(つ)',f:'1本の 棒（数を かぞえる 木の 棒）',c2:['棒を 線に すると…','数を 線の 数で 表します'],d:'横に おいた 棒 1本で「1」を 表した 字です。形の ない「数」を、しるしで 表して います。',w:['一つ','一年生','一番'],nk:[['二','棒 2本'],['三','棒 3本']],
+  old:[[16,50,84,50]],now:[[12,50,88,50]]},
+ '二':{t:'shi',on:'ニ',kun:'ふた・ふた(つ)',f:'2本の 棒',c2:['棒を 線に すると…','数を 線の 数で 表します'],d:'棒 2本で「2」を 表した 字です。上の 線は 短く、下の 線は 長く 書きます。',w:['二つ','二年生','二日'],nk:[['一','棒 1本'],['三','棒 3本']],
+  old:[[24,36,76,36],[18,64,82,64]],now:[[30,32,70,31],[15,70,85,69]]},
+ '三':{t:'shi',on:'サン',kun:'み・み(つ)',f:'3本の 棒',c2:['棒を 線に すると…','数を 線の 数で 表します'],d:'棒 3本で「3」を 表した 字です。まん中の 線が いちばん 短く、下の 線が いちばん 長く なります。',w:['三つ','三日月','三角'],nk:[['一','棒 1本'],['二','棒 2本']],
+  old:[[24,24,76,24],[28,50,72,50],[18,76,82,76]],now:[[25,22,75,21],[30,48,70,47],[15,78,85,77]]},
+ '上':{t:'shi',on:'ジョウ・ショウ',kun:'うえ・うわ・かみ・あ(がる)',f:'つくえの 上の りんご',d:'横の 線（もとに なる ところ）の 上に しるしを つけて、「うえ」を 表した 字です。',w:['上手','上ばき','川上'],nk:[['下','線の 下に しるし']],
+  old:[[38,48,62,48],null,{c:1,p:[10,74,50,70,90,74]}],mk:[0],now:[[42,12,42,84],[42,46,72,46],[12,84,88,84]]},
+ '下':{t:'shi',on:'カ・ゲ',kun:'した・しも・さ(がる)',f:'枝の 下に なる りんご',d:'横の 線（もとに なる ところ）の 下に しるしを つけて、「した」を 表した 字です。',w:['下校','くつ下','川下'],nk:[['上','線の 上に しるし']],
+  old:[{c:1,p:[10,24,50,28,90,24]},[38,52,62,52],null],mk:[1],now:[[12,18,88,18],[45,18,45,90],[52,44,68,58]]},
+ '本':{t:'shi',on:'ホン',kun:'もと',f:'木の 根もとに しるし',d:'「木」の 下の 方（根もと）に しるしを つけて、「もと（根もと）」を 表した 字です。そこから「本（ほん）」の 意味にも 使われるように なりました。',w:['日本','本当','絵本'],nk:[['体','亻＋本'],['末','木の 上に しるし（こずえ）']],
+  old:[[22,15,50,40,78,15],[50,8,50,92],[50,62,28,88],[50,62,72,88],[36,80,64,80]],mk:[4],now:[[12,34,88,34],[50,8,50,94],[48,38,12,76],[52,38,90,76],[32,72,68,72]]},
+ // ---- 会意
+ '林':{t:'kai',on:'リン',kun:'はやし',f:'木 ＋ 木',h:'木が ならんで 生えて いる ところ',d:'「木」を 2つ ならべて、木が たくさん 生えて いる「はやし」を 表した 字です。',w:['林','森林','竹林'],nk:[['森','木が 3つ']],
+  parts:[{n:4,l:'木',y:'き',from:'木'},{n:4,l:'木',y:'き',from:'木'}],now:[[8,34,44,34],[26,10,26,92],[24,38,8,70],[28,42,40,56],[52,34,92,34],[72,10,72,92],[70,38,52,74],[74,38,94,76]]},
+ '森':{t:'kai',on:'シン',kun:'もり',f:'木 ＋ 木 ＋ 木',h:'林よりも もっと たくさんの 木',d:'「木」を 3つ 合わせて、木が こんもりと たくさん しげる「もり」を 表した 字です。',w:['森林','森','青森'],nk:[['林','木が 2つ']],
+  parts:[{n:4,l:'木',y:'き',from:'木'},{n:4,l:'木',y:'き',from:'木'},{n:4,l:'木',y:'き',from:'木'}],now:[[18,22,82,22],[50,6,50,48],[48,24,18,44],[52,24,82,44],[8,62,44,62],[26,50,26,96],[24,64,8,88],[28,66,40,78],[52,62,92,62],[72,50,72,96],[70,64,52,90],[74,64,94,88]]},
+ '休':{t:'kai',on:'キュウ',kun:'やす(む)',f:'亻（人） ＋ 木',h:'人が 木の そばで…',d:'「亻（人）」と「木」を 合わせて、人が 木の そばで やすむ ようすを 表した 字です。',w:['休み','休日','一休み'],nk:[['体','亻＋本']],
+  parts:[{n:2,l:'亻',y:'人',from:'人'},{n:4,l:'木',y:'き',from:'木'}],now:[[30,8,10,46],[22,30,22,94],[38,36,92,36],[64,10,64,94],[62,40,38,78],[66,40,92,76]]},
+ '男':{t:'kai',on:'ダン・ナン',kun:'おとこ',f:'田 ＋ 力',h:'田んぼで 力しごとを する 人',d:'「田」と「力」を 合わせた 字です。「力」は 田畑を たがやす 道具（すき）の 形で、田で 力しごとを する「おとこ」を 表しました。',w:['男の子','男子','長男'],nk:[['力','すきの 形']],
+  parts:[{n:5,l:'田',y:'た',from:'田'},{n:2,l:'力',y:'ちから'}],now:[[24,8,24,50],[24,8,76,8,76,50],[24,28,76,28],[50,8,50,48],[24,48,76,48],[16,64,80,64,76,90,64,86],[48,52,14,94]]},
+ '見':{t:'kai',on:'ケン',kun:'み(る)',f:'目 ＋ 儿（人）',h:'大きな 目の 人',d:'「目」と「儿（人）」を 合わせて、目を 大きく した 人が「みる」ようすを 表した 字です。',w:['見学','花見','見本'],nk:[['親','見が 入った 字']],
+  parts:[{n:5,l:'目',y:'め',from:'目'},{n:2,l:'儿',y:'人',from:'人'}],now:[[28,6,28,62],[28,6,72,6,72,62],[28,24,72,24],[28,42,72,42],[28,60,72,60],[40,62,36,80,12,94],[60,62,60,88,90,88,90,78]]},
+ '名':{t:'kai',on:'メイ・ミョウ',kun:'な',f:'夕 ＋ 口',h:'暗い 夕方、口で 自分の…',d:'「夕」と「口」を 合わせた 字です。暗くて 顔が 見えない 夕方に、口で 自分の なまえを 言う ことから できたと いわれます。',w:['名前','名人','有名'],nk:[['多','夕＋夕']],
+  parts:[{n:3,l:'夕',y:'ゆう',from:'夕'},{n:3,l:'口',y:'くち',from:'口'}],now:[[44,6,24,34],[36,16,70,16,50,44,14,62],[34,28,52,42],[34,54,34,94],[34,54,80,54,80,94],[34,92,80,92]]},
+ // ---- 形声
+ '花':{t:'kei',on:'カ',kun:'はな',f:'艹 ＋ 化',h:'草の なかまで「カ」と 読む字',d:'草を 表す「艹（くさかんむり）」に、音を 表す「化（カ）」を 合わせた 字です。このように、意味を 表す 部分と 音を 表す 部分で できた 字を「形声文字」と いいます。',w:['花火','草花','花びん'],nk:[['化','カ（音）']],
+  parts:[{n:3,l:'艹',y:'くさ',r:'いみ'},{n:4,l:'化',y:'カ',r:'おと'}],now:[[10,18,90,18],[32,8,36,32],[68,8,64,32],[40,36,18,68],[30,54,30,94],[78,44,52,62],[56,36,56,86,90,86,90,76]]},
+ '草':{t:'kei',on:'ソウ',kun:'くさ',f:'艹 ＋ 早',h:'草の なかまで「ソウ」と 読む字',d:'草を 表す「艹（くさかんむり）」に、音を 表す「早（ソウ）」を 合わせた 字です。',w:['草花','草原','草むら'],nk:[['早','ソウ（音）']],
+  parts:[{n:3,l:'艹',y:'くさ',r:'いみ'},{n:6,l:'早',y:'ソウ',r:'おと'}],now:[[10,18,90,18],[32,8,36,32],[68,8,64,32],[28,30,28,58],[28,30,72,30,72,58],[28,44,72,44],[28,56,72,56],[10,72,90,72],[50,58,50,96]]},
+ '校':{t:'kei',on:'コウ',kun:'―',f:'木 ＋ 交',h:'木の なかまで「コウ」と 読む字',d:'「木」と、音を 表す「交（コウ）」を 合わせた 字です。もとは 木の さく（かこい）の 意味で、のちに 学校の 意味に なりました。',w:['学校','校長','校庭'],nk:[['交','コウ（音）']],
+  parts:[{n:4,l:'木',y:'き',r:'いみ',from:'木'},{n:6,l:'交',y:'コウ',r:'おと'}],now:[[8,34,42,34],[24,10,24,94],[22,38,8,70],[26,42,38,56],[68,8,70,18],[48,22,92,22],[58,30,50,44],[80,30,88,44],[82,52,48,92],[56,54,92,92]]},
+ '村':{t:'kei',on:'ソン',kun:'むら',f:'木 ＋ 寸',h:'木の なかまで「ソン」と 読む字',d:'「木」と、音を 表す「寸（ソン）」を 合わせた 字です。人が あつまって 住む「むら」を 表します。',w:['村人','村長','農村'],nk:[['寸','ソン（音）']],
+  parts:[{n:4,l:'木',y:'き',r:'いみ',from:'木'},{n:3,l:'寸',y:'ソン',r:'おと'}],now:[[8,34,42,34],[24,10,24,94],[22,38,8,70],[26,42,38,56],[46,30,92,30],[74,8,74,88,64,82],[56,50,62,62]]},
+ '町':{t:'kei',on:'チョウ',kun:'まち',f:'田 ＋ 丁',h:'田の なかまで「チョウ」と 読む字',d:'田んぼを 表す「田」と、音を 表す「丁（チョウ）」を 合わせた 字です。田の あいだの 道（あぜ道）を 表し、のちに 人の あつまる「まち」の 意味に なりました。',w:['町長','下町','町内'],nk:[['丁','チョウ（音）']],
+  parts:[{n:5,l:'田',y:'た',r:'いみ',from:'田'},{n:2,l:'丁',y:'チョウ',r:'おと'}],now:[[10,24,10,74],[10,24,44,24,44,74],[10,48,44,48],[27,24,27,72],[10,72,44,72],[52,20,92,20],[74,20,74,90,64,84]]},
+ '空':{t:'kei',on:'クウ',kun:'そら・あ(く)・から',f:'穴 ＋ 工',h:'あなの なかまで「クウ（コウ）」と 読む字',d:'「穴（あな）」と、音を 表す「工（コウ）」を 合わせた 字です。中が からっぽの あなの ような ことから、「そら」「から」の 意味に なりました。',w:['青空','空気','空港'],nk:[['工','コウ（音）']],
+  parts:[{n:5,l:'穴',y:'あな',r:'いみ'},{n:3,l:'工',y:'コウ',r:'おと'}],now:[[50,4,52,14],[14,18,14,32],[14,18,86,18,82,32],[40,26,24,46],[60,26,64,38,84,46],[26,60,74,60],[50,60,50,88],[12,90,88,90]]}
+};
+// 円弧（日・月・目・夕）は計算で作る
+const arc=(cx,cy,rx,ry,a0,a1,n=12)=>{const o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;o.push(+(cx+rx*Math.cos(a)).toFixed(2),+(cy+ry*Math.sin(a)).toFixed(2))}return o};
+const cres=(cx,rx)=>{const o=[];for(let i=0;i<=14;i++){const a=(-90+180*i/14)*Math.PI/180;o.push(+(cx-rx*Math.cos(a)).toFixed(2),+(50+38*Math.sin(a)).toFixed(2))}return o};
+const GEN={
+ sun:()=>[arc(50,50,34,34,225,135),arc(50,50,34,34,225,405),[44,50,56,50],arc(50,50,34,34,135,45)],
+ moon:()=>[cres(60,38),cres(60,18),[30,40,40,42],[30,58,40,58]],
+ yu:()=>[cres(58,36),cres(58,15),[32,50,44,50]],
+ eye:()=>{const s=(sx)=>{const o=[];for(let i=0;i<=14;i++){const t=i/14;o.push(+(50+sx*Math.sin(Math.PI*t)).toFixed(2),+(8+84*t).toFixed(2))}return o};return [s(-30),s(30),arc(50,50,12,12,180,360),arc(50,50,12,12,180,0),[46,88,54,88]]}
+};
+// ---- 線の計算
+const pairs=a=>{const o=[];for(let i=0;i+1<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+function smooth(P,k=8){if(P.length<3)return P;const o=[];const g=i=>P[Math.max(0,Math.min(P.length-1,i))];for(let i=0;i<P.length-1;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);for(let j=0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t;o.push([0,1].map(d=>.5*((2*p1[d])+(-p0[d]+p2[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t2+(-p0[d]+3*p1[d]-3*p2[d]+p3[d])*t3)))}}o.push(P[P.length-1]);return o}
+function resample(P,N=48){const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=L[L.length-1]||1;const o=[];let j=1;for(let i=0;i<N;i++){const d=T*i/(N-1);while(j<P.length-1&&L[j]<d)j++;const seg=(L[j]-L[j-1])||1,t=Math.min(1,Math.max(0,(d-L[j-1])/seg));o.push([P[j-1][0]+(P[j][0]-P[j-1][0])*t,P[j-1][1]+(P[j][1]-P[j-1][1])*t])}return o}
+const rotP=(P,deg)=>{if(!deg)return P;const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return P.map(([x,y])=>[50+(x-50)*c-(y-50)*s,50+(x-50)*s+(y-50)*c])};
+const dOf=P=>'M'+P.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L');
+const isComb=k=>k.mode==='comb';
+const PCOL={kai:['#15803d','#b45309','#7c3aed','#0e7490'],いみ:'#15803d',おと:'#1d4ed8','':'#57534e'};
+const pcol=(k,i)=>{const pt=k.parts[i];return k.t==='kai'||!pt.r?PCOL.kai[i%4]:PCOL[pt.r]||'#57534e'};
+// ---- 1026字のデータ（kanji-data.js：KanjiVG をもとにした字形・学年・読み・成り立ち）
+const KD=window.KD||{},BU=window.BU||[];
+const ALL=Object.keys(KD).sort((a,b)=>KD[a][0]-KD[b][0]);
+const GR=[1,2,3,4,5,6];
+const tyOf=c=>(RAW[c]&&RAW[c].t)||KD[c][3];
+const grOf=c=>KD[c][0];
+const modeOf=c=>{const h=RAW[c],t=tyOf(c);if(h&&h.old&&t!=='kai'&&t!=='kei')return 'pic';if((t==='kai'||t==='kei')&&((h&&h.parts)||KD[c][6]))return 'comb';return 'plain'};
+const svgNS='http://www.w3.org/2000/svg';let SP=null;
+function samp(d,N=48){if(!SP){const s=document.createElementNS(svgNS,'svg');s.setAttribute('width','0');s.setAttribute('height','0');s.style.cssText='position:absolute;visibility:hidden;left:-9px;top:-9px';SP=document.createElementNS(svgNS,'path');s.appendChild(SP);document.body.appendChild(s)}
+ SP.setAttribute('d',d);const L=SP.getTotalLength()||1;const o=[];for(let i=0;i<N;i++){const p=SP.getPointAtLength(L*i/(N-1));o.push([p.x,p.y])}return o}
+const startOf=d=>{const m=d.match(/M\s*(-?[\d.]+)[ ,]*(-?[\d.]+)/);return m?[+m[1],+m[2]]:[50,50]};
+const short=(s,n=3)=>String(s||'').split('・').slice(0,n).join('・');
+function headTail(x){const i=x.indexOf('。');return i<0?[x,'']:[x.slice(0,i),x.slice(i+1)]}
+const K={};
+function getK(c){if(K[c])return K[c];const r=KD[c],h=RAW[c]||{};const t=h.t||r[3];
+ const k={c,g:r[0],on:r[1],kun:r[2],t,ty:TY[t],x:r[4]||'',f:h.f,h:h.h,d:h.d,w:h.w||[],nk:h.nk||[],rot:h.rot,c2:h.c2};
+ let D=r[5],perm=null;if(h.now&&h.now.length!==D.length){console.warn('画数がちがう',c,h.now.length,D.length);D=h.now.map(s=>dOf(pairs(s)))}
+ else if(h.now){// 手がきの今の字の画 i が KanjiVG の何画目かを形の近さで決める（書き順のちがいをそろえる）
+  const H=h.now.map(s=>resample(pairs(s),16)),KM=D.map(d=>samp(d,16));const cost=(a,b)=>{let t=0;for(let u=0;u<16;u++)t+=Math.hypot(a[u][0]-b[u][0],a[u][1]-b[u][1]);return t};
+  const L=[];H.forEach((a,i)=>KM.forEach((b,j)=>L.push([cost(a,b),i,j])));L.sort((x,y)=>x[0]-y[0]);perm=[];const ui=new Set,uj=new Set;
+  for(const [,i,j] of L){if(ui.has(i)||uj.has(j))continue;perm[i]=j;ui.add(i);uj.add(j)}}
+ const pm=i=>perm?perm[i]:i;
+ k.D=D;k.n=D.length;k.sw=k.n>13?4.6:k.n>9?5.3:6.2;k.S=D.map(startOf);
+ let M=null;Object.defineProperty(k,'M',{get(){return M||(M=D.map(d=>samp(d)))}});
+ k.mk=[];k.mode=modeOf(c);k.st=k.mode==='plain'?TY.etc.st:TY[t].st;k.max=k.st.length;k.rv=k.max-1;
+ if(k.mode==='pic'){const old=(typeof h.old==='string'?GEN[h.old]():h.old).map(s=>s===null?null:Array.isArray(s)?pairs(s):smooth(pairs(s.p)));
+  const o2=[];old.forEach((s,i)=>o2[pm(i)]=s);k.hid=o2.map(s=>s===null);k.O=o2.map((p,i)=>p?resample(p):k.M[i]);k.mk=(h.mk||[]).map(pm);if(old.length!==k.n)console.warn('むかしの字の画数がちがう',c)}
+ if(k.mode==='comb'){let parts;
+  if(h.parts){let idx=0;parts=h.parts.map(pt=>{const ids=[];for(let j=0;j<pt.n;j++)ids.push(pm(idx++));return {l:pt.l,y:pt.y,r:pt.r,ids,from:pt.from}})}
+  else parts=r[6].map(([l,role,ids,y])=>({l:l||'',y:y||'',r:role,ids:[...ids],from:KD[l]&&l!==c&&KD[l][5].length===ids.length?l:null}));
+  const seen=new Set(parts.flatMap(p=>p.ids));for(let i=0;i<k.n;i++)if(!seen.has(i))parts[parts.length-1].ids.push(i);
+  parts.forEach(p=>p.ids.sort((a,b)=>a-b));
+  k.parts=parts;k.part=[];parts.forEach((pt,pi)=>pt.ids.forEach(i=>k.part[i]=pi));
+  const np=parts.length,s=np===2?40:np===3?30:22,cxs=np===2?[25,75]:np===3?[17,50,83]:parts.map((_,i)=>13+i*74/(np-1));
+  k.L=[];k.box=[];
+  parts.forEach((pt,pi)=>{let src;
+   if(pt.from&&getK(pt.from).n===pt.ids.length)src=getK(pt.from).M;
+   else{const all=pt.ids.flatMap(i=>k.M[i]);const xs=all.map(q=>q[0]),ys=all.map(q=>q[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const sc=76/Math.max(x1-x0,y1-y0,1);src=pt.ids.map(i=>k.M[i].map(([x,y])=>[50+(x-(x0+x1)/2)*sc,50+(y-(y0+y1)/2)*sc]))}
+   const bx=cxs[pi]-s/2,by=40-s/2;k.box.push({x:bx,y:by,s,cx:cxs[pi]});
+   pt.ids.forEach((i,j)=>k.L[i]=src[j].map(([x,y])=>[bx+x*s/100,by+y*s/100]))});
+  k.lw=Math.max(3.4,k.sw*s/100*1.5)}
+ // 説明（手がきの字は RAW の文、それ以外はデータから作る）
+ if(!k.d){
+  if(k.mode==='comb'&&t==='kei'){const im=k.parts.filter(p=>p.r==='いみ'),on=k.parts.find(p=>p.r==='おと')||{l:'',y:''};
+   k.f=k.parts.map(p=>p.l||'□').join(' ＋ ');
+   k.h=`${im.map(p=>p.y||p.l).join('・')||'意味'}の なかまで「${on.y||'？'}」と 読む字`;
+   k.d=`意味を 表す${im.map(p=>`「${p.l}」${p.y?`（${p.y}）`:''}`).join('と ')||'部分'}と、音を 表す「${on.l}」${on.y?`（${on.y}）`:''}を 合わせた 字です。`}
+  else if(k.mode==='comb'){k.f=k.parts.map(p=>p.l||'□').join(' ＋ ');k.h=k.x;k.d=k.x}
+  else if(t==='sho'){const [a,b]=headTail(k.x);k.f=a;k.d=(/ようす$|形$/.test(a)?`${a}から できた字です。`:`${a}の 形から できた字です。`)+(b?b+'。':'')}
+  else if(t==='shi'){k.f='';k.d=k.x}
+  else if(t==='kai'||t==='kei'){k.f='';k.d=k.x||'部品の 組み合わせで できた 字です。'}
+  else{k.f='';k.d=k.x||'成り立ちには いくつかの 説が あります。ここでは 今の字と 書き順を 見ます。'}}
+ if(k.d&&!/[。！]$/.test(k.d))k.d+='。';
+ K[c]=k;return k}
+// なかまの字（部品として入っている字・同じ音の部品をもつ字）
+function inc(c){return ALL.filter(x=>x!==c&&KD[x][6]&&KD[x][6].some(p=>p[0]===c))}
+function sameOn(c){const p=KD[c][6];if(KD[c][3]!=='kei'||!p)return [];const on=p.find(q=>q[1]==='おと');if(!on||!on[0])return [];return ALL.filter(x=>x!==c&&KD[x][3]==='kei'&&KD[x][6]&&KD[x][6].some(q=>q[1]==='おと'&&q[0]===on[0]))}
+// ---- もとの形の絵（字ごとの手がきSVG。idは重ならないように接頭辞つき）
+function pic(c,u){const g=(id,a,b,v)=>`<linearGradient id="${u}${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;const F=id=>`url(#${u}${id})`;
+ const drop=(x,y)=>`<path d="M${x},${y-7} C${x+5},${y} ${x+4},${y+5} ${x},${y+5} C${x-4},${y+5} ${x-5},${y} ${x},${y-7}Z"/>`;
+ const sticks=L=>`<rect width="100" height="100" fill="#f6ead2"/>${L.map(([y,a,b])=>`<rect x="${a}" y="${y-3.5}" width="${b-a}" height="7" rx="3.5" fill="#c58b4a"/><rect x="${a+2}" y="${y-2.2}" width="${b-a-4}" height="1.6" rx=".8" fill="#e2b27c"/>`).join('')}`;
+ const apple=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#e0453a"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#ff8a80" opacity=".7"/><path d="M${x},${y-11} L${x+1},${y-16}" stroke="#6b4a2b" stroke-width="1.6"/><ellipse cx="${x+5}" cy="${y-15}" rx="4" ry="2" fill="#4f9a3c" transform="rotate(-20 ${x+5} ${y-15})"/>`;
+ const P={
+ '山':()=>`<defs>${g('s','#bfe0ff','#f3f9ff',1)}${g('m','#7cbf62','#3f7f3a',1)}${g('n','#93c97a','#5a9a4c',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><circle cx="84" cy="16" r="7" fill="#ffd25a"/><path d="M6,86 22,42 38,86Z" fill="${F('n')}"/><path d="M62,86 78,42 94,86Z" fill="${F('n')}"/><path d="M30,86 50,14 70,86Z" fill="${F('m')}"/><path d="M50,14 43.5,37 47,34 50,38 53,34 56.5,37Z" fill="#fff"/><path d="M22,42 18.5,52 21,50 23,53 25.5,52Z M78,42 74.5,52 77,50 79,53 81.5,52Z" fill="#fff" opacity=".9"/><rect y="82" width="100" height="18" fill="#a9cf6e"/><path d="M0,84 Q25,80 50,84 T100,84" fill="none" stroke="#8fbf55" stroke-width="2"/>`,
+ '川':()=>`<defs>${g('w','#4f9fdc','#7cc0ef',0)}</defs><rect width="100" height="100" fill="#bfe3a6"/><path d="M12,0 C20,25 6,50 14,75 C17,88 12,95 12,100 L88,100 C88,90 82,80 86,60 C90,40 80,20 88,0Z" fill="#d9c79a"/><path d="M17,0 C25,25 11,50 19,75 C22,88 17,95 17,100 L83,100 C83,90 77,80 81,60 C85,40 75,20 83,0Z" fill="${F('w')}"/><g fill="none" stroke="#e8f6ff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path d="M30,14 q5,4 10,0"/><path d="M58,30 q5,4 10,0"/><path d="M34,52 q5,4 10,0"/><path d="M60,70 q5,4 10,0"/><path d="M36,88 q5,4 10,0"/></g><g fill="#6aa84f"><circle cx="5" cy="20" r="4"/><circle cx="95" cy="44" r="4"/><circle cx="4" cy="66" r="3"/><circle cx="96" cy="86" r="3.5"/></g>`,
+ '日':()=>{let r='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;r+=`<line x1="${(50+38*Math.cos(a)).toFixed(1)}" y1="${(50+38*Math.sin(a)).toFixed(1)}" x2="${(50+46*Math.cos(a)).toFixed(1)}" y2="${(50+46*Math.sin(a)).toFixed(1)}"/>`}
+  return `<defs>${g('s','#ffe9b8','#fff8e6',1)}<radialGradient id="${u}c"><stop offset="0" stop-color="#ffe066"/><stop offset=".7" stop-color="#ffb627"/><stop offset="1" stop-color="#ff8f1c"/></radialGradient></defs><rect width="100" height="100" fill="${F('s')}"/><g stroke="#ffa41b" stroke-width="3.2" stroke-linecap="round">${r}</g><circle cx="50" cy="50" r="31" fill="url(#${u}c)"/><circle cx="42" cy="41" r="6" fill="#fff6c7" opacity=".7"/>`},
+ '月':()=>`<defs>${g('s','#16224a','#33467d',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><g fill="#fff8d6"><circle cx="84" cy="14" r="1.6"/><circle cx="12" cy="18" r="1.2"/><circle cx="88" cy="70" r="1.4"/><circle cx="16" cy="84" r="1.1"/><circle cx="78" cy="40" r="1"/><circle cx="34" cy="8" r="1"/></g><path d="M60,12 A38,38 0 0 0 60,88 A18,38 0 0 1 60,12Z" fill="#ffe27a"/><path d="M60,12 A38,38 0 0 0 60,88" fill="none" stroke="#fff3b8" stroke-width="1.2" opacity=".8"/>`,
+ '木':()=>`<defs>${g('s','#cfe9ff','#f4fbff',1)}${g('l','#6fbf5a','#3d8a3a',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="64" width="100" height="36" fill="#c9a06e"/><rect y="62" width="100" height="5" fill="#8cc063"/><g stroke="#7a4b25" stroke-linecap="round" fill="none"><path d="M50,62 28,88 M50,62 72,88 M40,74 34,90 M60,74 66,90" stroke-width="2.4" opacity=".8"/></g><path d="M46,64 L47,34 L53,34 L54,64Z" fill="#8a5a2b"/><g stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"><path d="M50,40 26,16 M50,40 74,16"/></g><g fill="${F('l')}"><circle cx="28" cy="22" r="13"/><circle cx="72" cy="22" r="13"/><circle cx="50" cy="16" r="14"/><circle cx="40" cy="32" r="11"/><circle cx="60" cy="32" r="11"/></g><g stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M50,40 22,15 M50,40 78,15"/></g>`,
+ '火':()=>`<defs>${g('s','#2a1a14','#4a2a1c',1)}${g('f','#ffb02e','#e2401c',1)}${g('y','#fff4a8','#ffc93c',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><ellipse cx="50" cy="92" rx="40" ry="6" fill="#ff7a2e" opacity=".25"/><path d="M50,6 C58,26 80,44 80,66 C80,80 68,88 50,88 C32,88 20,80 20,66 C20,44 42,26 50,6Z" fill="${F('f')}"/><path d="M24,30 C30,44 34,56 30,72 C26,80 16,78 14,68 C12,56 22,46 24,30Z" fill="#ff8a2a"/><path d="M76,30 C70,44 66,56 70,72 C74,80 84,78 86,68 C88,56 78,46 76,30Z" fill="#ff8a2a"/><path d="M50,34 C55,48 66,58 64,70 C62,80 56,84 50,84 C44,84 38,80 36,70 C34,58 45,48 50,34Z" fill="${F('y')}"/><g fill="#6b3d1f"><rect x="18" y="84" width="64" height="7" rx="3.5" transform="rotate(8 50 88)"/><rect x="18" y="84" width="64" height="7" rx="3.5" transform="rotate(-8 50 88)" fill="#5a3218"/></g>`,
+ '水':()=>`<defs>${g('s','#e6f6ff','#ffffff',1)}${g('w','#3d8fd6','#7cc4f2',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M42,0 C38,20 52,30 50,48 C48,66 38,72 42,100 L58,100 C54,72 64,66 62,48 C60,30 46,20 58,0Z" fill="${F('w')}"/><g fill="#5aa9e6"><path d="M34,22 q-6,10 0,14 q6,-4 0,-14Z"/><path d="M26,46 q-6,10 0,14 q6,-4 0,-14Z"/><path d="M30,66 q-5,9 0,12 q5,-3 0,-12Z"/><path d="M70,18 q-6,10 0,14 q6,-4 0,-14Z"/><path d="M76,44 q-5,9 0,12 q5,-3 0,-12Z"/><path d="M72,66 q-6,10 0,14 q6,-4 0,-14Z"/></g><g fill="none" stroke="#e8f6ff" stroke-width="1.5" stroke-linecap="round"><path d="M50,14 q3,6 0,12"/><path d="M52,56 q3,6 0,12"/></g>`,
+ '目':()=>`<defs>${g('s','#ffe6cf','#ffd9b8',1)}<radialGradient id="${u}i"><stop offset="0" stop-color="#9a6a3c"/><stop offset="1" stop-color="#5a3a1e"/></radialGradient></defs><rect width="100" height="100" fill="${F('s')}"/><path d="M14,24 Q50,8 86,24" fill="none" stroke="#6b4a32" stroke-width="3" stroke-linecap="round"/><path d="M8,50 Q50,12 92,50 Q50,88 8,50Z" fill="#fff" stroke="#4a3426" stroke-width="2.2"/><circle cx="50" cy="50" r="16" fill="url(#${u}i)"/><circle cx="50" cy="50" r="7" fill="#1b120c"/><circle cx="55" cy="45" r="3.2" fill="#fff"/><g stroke="#4a3426" stroke-width="1.8" stroke-linecap="round"><path d="M22,38 18,32 M34,31 32,25 M50,29 50,22 M66,31 68,25 M78,38 82,32"/></g>`,
+ '口':()=>`<defs>${g('s','#ffe6cf','#ffd9b8',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M14,40 Q50,26 86,40 Q80,84 50,86 Q20,84 14,40Z" fill="#e05b5b"/><path d="M22,44 Q50,38 78,44 Q72,76 50,78 Q28,76 22,44Z" fill="#7a1f2b"/><path d="M26,45 Q50,40 74,45 L72,52 Q50,48 28,52Z" fill="#fff"/><ellipse cx="50" cy="70" rx="15" ry="7" fill="#f28b9a"/><path d="M14,40 Q50,26 86,40" fill="none" stroke="#c43f45" stroke-width="1.5"/>`,
+ '人':()=>`<defs>${g('s','#e8f4ff','#fbfdff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="90" width="100" height="10" fill="#cfe3b4"/><circle cx="57" cy="13" r="8" fill="#f5c9a0"/><path d="M56,6 Q48,4 50,14 Q52,8 60,8Z" fill="#3a2a20"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M55,22 50,32 46,56 36,90" stroke="#3b6fb6" stroke-width="9"/><path d="M46,56 52,72 50,90" stroke="#2f5a96" stroke-width="7.5" opacity=".75"/><path d="M50,32 62,48 70,64" stroke="#4a82cc" stroke-width="6.5"/></g><circle cx="70.5" cy="65" r="3.3" fill="#f5c9a0"/><g fill="#5a3a26"><ellipse cx="34" cy="90" rx="5" ry="2.4"/><ellipse cx="52" cy="90" rx="5" ry="2.4"/></g>`,
+ '雨':()=>`<defs>${g('s','#8fa3b8','#dfe8f0',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><g fill="#6f7f90"><ellipse cx="26" cy="14" rx="22" ry="12"/><ellipse cx="54" cy="10" rx="24" ry="12"/><ellipse cx="80" cy="16" rx="20" ry="11"/><rect x="6" y="12" width="90" height="12" rx="6"/></g><g fill="#3d8fd6">${[[30,43],[30,63],[68,43],[68,63],[50,40],[14,52],[86,54],[50,76],[14,80],[86,82]].map(([x,y])=>drop(x,y)).join('')}</g><ellipse cx="50" cy="95" rx="40" ry="4" fill="#7fb3e0" opacity=".6"/>`,
+ '貝':()=>`<defs>${g('s','#fbf2dd','#f0dcb4',1)}<radialGradient id="${u}b" cx=".4" cy=".35"><stop offset="0" stop-color="#fff4ea"/><stop offset="1" stop-color="#d9a27a"/></radialGradient></defs><rect width="100" height="100" fill="${F('s')}"/><ellipse cx="50" cy="40" rx="31" ry="34" fill="url(#${u}b)" stroke="#b07a52" stroke-width="1.5"/><g fill="#b9835a" opacity=".55"><circle cx="34" cy="26" r="3"/><circle cx="66" cy="30" r="2.6"/><circle cx="30" cy="48" r="2.4"/><circle cx="70" cy="52" r="3"/><circle cx="38" cy="64" r="2"/></g><path d="M50,10 Q44,40 50,70" fill="none" stroke="#6b3d2a" stroke-width="4" stroke-linecap="round"/><g stroke="#6b3d2a" stroke-width="1.6" stroke-linecap="round">${[20,28,36,44,52,60].map(y=>`<path d="M43,${y} L54,${y}"/>`).join('')}</g><g fill="#e9d3b0"><ellipse cx="22" cy="88" rx="8" ry="4"/><ellipse cx="80" cy="90" rx="6" ry="3"/></g>`,
+ '子':()=>`<defs>${g('s','#ffeef2','#fff8fa',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M36,40 Q50,34 64,40 L60,88 Q50,96 40,88Z" fill="#9cc9f0"/><g stroke="#f5c9a0" stroke-width="7" stroke-linecap="round" fill="none"><path d="M44,46 Q30,48 16,40"/><path d="M56,46 Q70,48 84,40"/></g><circle cx="50" cy="22" r="16" fill="#f8d2ad"/><path d="M40,10 Q50,2 58,9 Q52,8 50,12 Q46,8 40,10Z" fill="#6b4a32"/><g fill="#3a2a20"><circle cx="44" cy="23" r="1.8"/><circle cx="56" cy="23" r="1.8"/></g><path d="M46,30 Q50,33 54,30" fill="none" stroke="#c0605a" stroke-width="1.4" stroke-linecap="round"/><g fill="#f4a3a8" opacity=".6"><circle cx="40" cy="28" r="3"/><circle cx="60" cy="28" r="3"/></g>`,
+ '女':()=>`<defs>${g('s','#f3edff','#fbf9ff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="88" width="100" height="12" fill="#e2d6c0"/><path d="M44,22 C34,40 38,58 54,66 L76,88 L18,90 C34,74 50,58 60,28Z" fill="#e0607e"/><path d="M22,50 Q46,42 70,40 L70,47 Q46,49 22,57Z" fill="#c04866"/><circle cx="70" cy="43" r="3.5" fill="#f5c9a0"/><circle cx="22" cy="53" r="3.5" fill="#f5c9a0"/><rect x="38" y="58" width="22" height="5" fill="#ffd27a" transform="rotate(-20 49 60)"/><circle cx="50" cy="14" r="8" fill="#f5c9a0"/><path d="M42,12 Q48,2 58,8 Q60,4 54,2 Q44,0 42,12Z" fill="#2a1d18"/><circle cx="46" cy="6" r="4" fill="#2a1d18"/>`,
+ '手':()=>`<defs>${g('s','#eef6ff','#ffffff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><g fill="#f5c9a0" stroke="#d9a27a" stroke-width="1.2"><rect x="41" y="66" width="18" height="34" rx="4"/><rect x="45" y="6" width="10" height="34" rx="5"/><rect x="30" y="12" width="10" height="32" rx="5" transform="rotate(-14 35 40)"/><rect x="60" y="12" width="10" height="32" rx="5" transform="rotate(14 65 40)"/><rect x="72" y="26" width="9" height="26" rx="4.5" transform="rotate(30 76 50)"/><rect x="16" y="38" width="10" height="26" rx="5" transform="rotate(-48 24 60)"/><ellipse cx="50" cy="56" rx="21" ry="18"/></g><path d="M40,60 Q50,66 60,60" fill="none" stroke="#d9a27a" stroke-width="1.2"/>`,
+ '耳':()=>`<defs>${g('s','#fff1e3','#ffe4cc',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M28,22 C38,2 82,2 82,36 C82,58 68,64 66,80 C64,96 40,98 34,86 C30,76 40,72 42,62 C30,58 22,40 28,22Z" fill="#f5c9a0" stroke="#d29a6e" stroke-width="1.6"/><path d="M42,30 C48,16 70,18 70,36 C70,48 58,50 54,60" fill="none" stroke="#c98b5e" stroke-width="2.6" stroke-linecap="round"/><path d="M50,40 C54,34 60,36 60,42" fill="none" stroke="#c98b5e" stroke-width="2" stroke-linecap="round"/>`,
+ '糸':()=>`<defs>${g('s','#fff8ee','#fff2df',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><g fill="none" stroke-linecap="round"><path d="M50,6 C34,14 36,24 50,28 C64,32 64,42 50,46 C38,50 40,56 50,58" stroke="#d94a5c" stroke-width="6"/><path d="M50,6 C66,14 64,24 50,28 C36,32 36,42 50,46 C62,50 60,56 50,58" stroke="#f07a8a" stroke-width="4"/><g stroke="#d94a5c" stroke-width="2"><path d="M50,58 L50,94"/><path d="M48,60 L46,94"/><path d="M52,60 L54,94"/><path d="M48,60 L30,88"/><path d="M46,60 L26,86"/><path d="M52,60 L70,88"/><path d="M54,60 L74,86"/></g></g><circle cx="50" cy="58" r="4" fill="#b83246"/>`,
+ '竹':()=>`<defs>${g('s','#f1faf0','#ffffff',1)}${g('b','#5aa84a','#9bd17a',0)}</defs><rect width="100" height="100" fill="${F('s')}"/>${[30,70].map(x=>`<rect x="${x-5}" y="8" width="10" height="92" rx="3" fill="${F('b')}"/>${[32,58,84].map(y=>`<rect x="${x-6}" y="${y}" width="12" height="2.6" rx="1.3" fill="#3f7f34"/>`).join('')}<g fill="#4f9a3c"><ellipse cx="${x-11}" cy="23" rx="11" ry="3.4" transform="rotate(-32 ${x-11} 23)"/><ellipse cx="${x+11}" cy="23" rx="11" ry="3.4" transform="rotate(32 ${x+11} 23)"/><ellipse cx="${x-8}" cy="12" rx="8" ry="2.8" transform="rotate(-50 ${x-8} 12)"/><ellipse cx="${x+8}" cy="12" rx="8" ry="2.8" transform="rotate(50 ${x+8} 12)"/></g>`).join('')}`,
+ '虫':()=>`<defs>${g('s','#eef8e6','#fbfff6',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M50,52 C38,64 62,74 50,86 C44,92 30,94 14,90" fill="none" stroke="#4f8f35" stroke-width="10" stroke-linecap="round"/><path d="M50,52 C38,64 62,74 50,86 C44,92 30,94 14,90" fill="none" stroke="#8cc86a" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M30,24 C40,8 60,8 70,24 C74,38 66,50 50,56 C34,50 26,38 30,24Z" fill="#6fb04a" stroke="#4f8f35" stroke-width="1.6"/><g fill="#1b2a12"><circle cx="40" cy="28" r="3"/><circle cx="60" cy="28" r="3"/></g><g fill="#fff"><circle cx="41" cy="27" r="1"/><circle cx="61" cy="27" r="1"/></g>`,
+ '犬':()=>`<defs>${g('s','#eef6ff','#fffdf6',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="76" width="100" height="24" fill="#cfe3b4"/><g fill="#b07a45"><rect x="31" y="48" width="6" height="28" rx="3"/><rect x="40" y="48" width="6" height="28" rx="3"/><rect x="64" y="48" width="6" height="28" rx="3"/><rect x="73" y="48" width="6" height="28" rx="3"/><ellipse cx="54" cy="44" rx="28" ry="11"/><circle cx="18" cy="38" r="10"/><ellipse cx="9" cy="42" rx="7" ry="4.5"/></g><path d="M80,40 Q92,36 90,24" fill="none" stroke="#b07a45" stroke-width="5" stroke-linecap="round"/><path d="M14,30 L12,20 L22,28Z" fill="#8a5a30"/><circle cx="3.5" cy="41" r="2" fill="#2a1a10"/><circle cx="16" cy="35" r="1.6" fill="#2a1a10"/>`,
+ '車':()=>`<rect width="100" height="100" fill="#efe3cc"/><g fill="#6b4a2b"><rect x="10" y="7" width="80" height="11" rx="5"/><rect x="10" y="82" width="80" height="11" rx="5"/></g><path d="${[20,30,40,50,60,70,80].map(x=>`M${x},7V18M${x},82V93`).join('')}" stroke="#4a3018" stroke-width="1"/><rect x="47" y="3" width="6" height="94" rx="2" fill="#8a6a44"/><rect x="26" y="28" width="48" height="40" rx="3" fill="#c8955a" stroke="#7a5030" stroke-width="2"/><path d="M26,41H74M26,54H74" stroke="#9a6a3a" stroke-width="1.2"/>`,
+ '田':()=>{const Q=[[22,18],[52,18],[22,52],[52,52]];return `<rect width="100" height="100" fill="#c9a77a"/><rect width="100" height="10" fill="#a7c97a"/><rect y="90" width="100" height="10" fill="#a7c97a"/><g fill="#7cbf52">${Q.map(([x,y])=>`<rect x="${x}" y="${y}" width="26" height="30" rx="2"/>`).join('')}</g><g stroke="#5f9e3c" stroke-width="1.2" stroke-dasharray="2 2.5">${Q.map(([x,y])=>[6,12,18,24].map(d=>`<path d="M${x+2},${y+d}H${x+24}"/>`).join('')).join('')}</g>`},
+ '夕':()=>`<defs>${g('s','#3d3f7a','#f4a26b',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M58,12 A36,38 0 0 0 58,88 A15,38 0 0 1 58,12Z" fill="#ffe9a8" opacity=".95"/><path d="M0,84 Q20,72 40,82 T80,78 T100,80 V100 H0Z" fill="#2c2350"/><g fill="#fff8d6"><circle cx="86" cy="14" r="1.2"/><circle cx="12" cy="22" r="1"/></g>`,
+ '大':()=>`<defs>${g('s','#e8f4ff','#fbfdff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="90" width="100" height="10" fill="#cfe3b4"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M50,56 L24,90 M50,56 L76,90" stroke="#2f6fd6" stroke-width="8"/><path d="M50,24 L50,58" stroke="#f08a24" stroke-width="14"/><path d="M14,44 L50,34 L86,44" stroke="#f08a24" stroke-width="6.5"/></g><g fill="#f5c9a0"><circle cx="50" cy="14" r="9"/><circle cx="12" cy="45" r="3.6"/><circle cx="88" cy="45" r="3.6"/></g><path d="M41,12 Q50,2 59,12 Q50,8 41,12Z" fill="#3a2a20"/>`,
+ '土':()=>`<defs>${g('s','#d8ecff','#f6fbff',1)}${g('m','#b07d4f','#8a5a30',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect y="80" width="100" height="20" fill="#a9cf6e"/><path d="M22,84 C30,52 42,30 50,30 C58,30 70,52 78,84Z" fill="${F('m')}"/><g fill="#6e4524" opacity=".5"><circle cx="40" cy="62" r="2"/><circle cx="56" cy="50" r="1.6"/><circle cx="62" cy="70" r="2.2"/></g><path d="M50,30 L50,21" stroke="#4f9a3c" stroke-width="1.6"/><ellipse cx="45" cy="21" rx="5" ry="2.4" fill="#6fbf5a" transform="rotate(20 45 21)"/><ellipse cx="55" cy="19" rx="5" ry="2.4" fill="#6fbf5a" transform="rotate(-20 55 19)"/>`,
+ '石':()=>`<defs>${g('s','#eef3f7','#ffffff',1)}${g('r','#9aa3ab','#6b747c',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M0,0 H100 V20 H46 L28,60 L16,100 H0Z" fill="${F('r')}"/><path d="M46,20 L28,60 L16,100" fill="none" stroke="#5a636a" stroke-width="1.5"/><rect y="92" width="100" height="8" fill="#d9d2c3"/><ellipse cx="60" cy="72" rx="22" ry="17" fill="#8d959c"/><ellipse cx="54" cy="66" rx="8" ry="5" fill="#b8bfc5" opacity=".8"/>`,
+ '一':()=>sticks([[50,14,86]]),
+ '二':()=>sticks([[36,22,78],[64,16,84]]),
+ '三':()=>sticks([[24,22,78],[50,26,74],[76,16,84]]),
+ '上':()=>`<defs>${g('s','#eef6ff','#ffffff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><rect x="6" y="66" width="88" height="7" rx="2" fill="#a0703f"/><g fill="#8a5a2b"><rect x="12" y="73" width="6" height="27"/><rect x="82" y="73" width="6" height="27"/></g>${apple(50,52)}`,
+ '下':()=>`<defs>${g('s','#eef6ff','#ffffff',1)}</defs><rect width="100" height="100" fill="${F('s')}"/><path d="M0,20 Q50,32 100,20" fill="none" stroke="#7a4b25" stroke-width="6" stroke-linecap="round"/><g fill="#4f9a3c"><ellipse cx="20" cy="16" rx="8" ry="3.5" transform="rotate(-20 20 16)"/><ellipse cx="78" cy="16" rx="8" ry="3.5" transform="rotate(20 78 16)"/><ellipse cx="62" cy="30" rx="7" ry="3" transform="rotate(30 62 30)"/></g><path d="M50,26 L50,40" stroke="#6b4a2b" stroke-width="1.8"/>${apple(50,52)}`,
+ '本':()=>`${P['木']().replace(/id="/g,'id="b').replace(/url\(#/g,'url(#b')}<circle cx="50" cy="79" r="15" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="4 3"/>`
+ };return P[c]?P[c]():''}
+// ---- 状態
+function defaults(){return {v:3,tab:'view',cur:'山',speed:1,hide:false,hist:[],gty:['sho','shi','kai','kei'],gn:10,gopt:true,ghist:[],grades:[1],pl:[],lty:TORD.slice(),say:false,sn:10,shist:[],bu:0,pk:'card',psrc:'grade',ptxt:''}}
+let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=defaults()}
+if(!KD[S.cur])S.cur='山';if(!Array.isArray(S.grades)||!S.grades.length)S.grades=[1];S.pl=(S.pl||[]).filter(c=>KD[c]);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+let QZ=null,GQ=null,SG=null,SQ='';   // クイズ・あてっこ・仕分け・さがす（保存しない）
+let P=0,TOK=0,CUR=S.cur,MODE='view',LASTSAY=-1;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const mix=(a,b,t)=>a+(b-a)*t;
+const mixC=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(mix(v,B[i],t)).toString(16).padStart(2,'0')).join('')};
+const OLDC='#8a4b1c',NOWC='#1f1f1f',REDC='#dc2626',MKC='#e11d48';
+const dash=fr=>fr<1?`pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="${(100-fr*100).toFixed(2)}"`:'';
+const inGr=()=>ALL.filter(c=>S.grades.includes(grOf(c)));
+function orderInk(k,q){let h='',nh='';const w=k.sw;k.D.forEach((d,i)=>{const fr=clamp(q-i);h+=`<path d="${d}" stroke="#e5e0d8" stroke-width="${w}"/>`;
+  if(fr>0){h+=`<path d="${d}" stroke="${fr<1?REDC:NOWC}" stroke-width="${w}" ${dash(fr)}/>`;const [x,y]=k.S[i];const nx=clamp(x-5,4,96),ny=clamp(y-4,4,96);nh+=`<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="3.8" fill="${fr<1?REDC:'#b45309'}"/><text x="${nx.toFixed(1)}" y="${(ny+1.8).toFixed(1)}" font-size="${i>8?4.4:5.2}" text-anchor="middle" fill="#fff" font-weight="bold">${i+1}</text>`}});return {ink:h,nums:nh}}
+// ---- 1コマ（p）の中身。pic：1 もとの形 2 なぞる 3 むかしの字 4 今の字 5 書き順 ／ comb：1 部品 2 合体 3 今の字 4 書き順 ／ plain：1 今の字 2 書き順
+function frame(c,p){const k=getK(c);const o={picO:0,gridO:0,paper:'#fffdf8',ink:'',nums:'',lab:''};
+ if(k.mode==='pic'){const n=k.n,vis=[...Array(n).keys()].filter(i=>!k.hid[i]);
+  o.picO=p<1?ease(clamp(p)):p<2?1:p<3?1-.88*ease(p-2):Math.max(0,.12-.12*(p-3));
+  o.gridO=p<3?0:clamp(p-3)*.9;o.paper=p<3?'#f6ead2':mixC('#f6ead2','#ffffff',clamp(p-3));
+  const trace=p<1?0:p<2?clamp(p-1):1,rot=k.rot?(p<2?k.rot:p<3?k.rot*(1-ease(p-2)):0):0,m=p<3?0:ease(clamp(p-3));
+  if(p<=4){const w=mix(5,k.sw,m);
+   for(let i=0;i<n;i++){let op=1;if(k.hid[i]){if(m<=0)continue;op=m}
+    const vi=vis.indexOf(i),fr=p<2&&vi>=0?clamp(trace*vis.length-vi):1;if(fr<=0)continue;
+    const d=m>=1?k.D[i]:dOf(rotP(k.O[i].map((q,j)=>[mix(q[0],k.M[i][j][0],m),mix(q[1],k.M[i][j][1],m)]),rot));
+    const col=mixC(k.mk.includes(i)?MKC:OLDC,NOWC,m);
+    o.ink+=`<path d="${d}" stroke="${col}" stroke-width="${w.toFixed(2)}" ${op<1?`opacity="${op.toFixed(2)}"`:''} ${dash(fr)}/>`}
+  }else Object.assign(o,orderInk(k,clamp(p-4)*n));
+ }else if(k.mode==='comb'){const n=k.n;o.gridO=clamp(p-2)*.9;
+  if(p<=3){const ap=ease(clamp(p)),m=p<1?0:ease(clamp(p-1)),ct=p<2?0:ease(clamp(p-2)),w=mix(k.lw,k.sw,m);
+   for(let i=0;i<n;i++){const pc=pcol(k,k.part[i]);
+    const d=m>=1?k.D[i]:dOf(k.L[i].map((q,j)=>[mix(q[0],k.M[i][j][0],m),mix(q[1],k.M[i][j][1],m)]));
+    o.ink+=`<path d="${d}" stroke="${mixC(pc,NOWC,ct)}" stroke-width="${w.toFixed(2)}" ${ap<1?`opacity="${ap.toFixed(2)}"`:''}/>`}
+   const lo=ap*(1-clamp(m*2.5));if(lo>0){o.lab=`<g opacity="${lo.toFixed(2)}" font-weight="bold" text-anchor="middle">`;const fs=k.box.length>3?.8:1;
+    k.box.forEach((b,i)=>{const pt=k.parts[i];const pc=pcol(k,i);const nm=pt.l?`${esc(pt.l)}${pt.y?`（${esc(pt.y)}）`:''}`:'';
+     if(i>0)o.lab+=`<text x="${((k.box[i-1].cx+b.cx)/2).toFixed(1)}" y="${(b.y+b.s/2+4).toFixed(1)}" font-size="${12*fs}" fill="#57534e">＋</text>`;
+     o.lab+=pt.r?`<text x="${b.cx}" y="${b.y+b.s+9}" font-size="${6.4*fs}" fill="${pc}">${pt.r==='いみ'?'意味':'音'}</text><text x="${b.cx}" y="${b.y+b.s+17}" font-size="${(nm.length>9?4.6:6)*fs}" fill="${pc}">${nm}</text>`:`<text x="${b.cx}" y="${b.y+b.s+10}" font-size="${6.4*fs}" fill="${pc}">${nm}</text>`});o.lab+='</g>'}
+  }else Object.assign(o,orderInk(k,clamp(p-3)*n));
+ }else{o.gridO=clamp(p)*.9;
+  if(p<=1){const a=ease(clamp(p));k.D.forEach(d=>{o.ink+=`<path d="${d}" stroke="${NOWC}" stroke-width="${k.sw}" opacity="${a.toFixed(2)}"/>`})}
+  else Object.assign(o,orderInk(k,clamp(p-1)*k.n))}
+ return o}
+// 静止画（一覧・クイズ・印刷用）
+function svgAt(c,p,u){const o=frame(c,p);return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${o.paper}"/>${o.gridO>0?`<g opacity="${o.gridO}" stroke="#d9cdb8" stroke-width=".5" stroke-dasharray="2 2"><path d="M50 0V100M0 50H100"/></g>`:''}${o.picO>0?`<g opacity="${o.picO}">${pic(c,u)}</g>`:''}<g fill="none" stroke-linecap="round" stroke-linejoin="round">${o.ink}</g>${o.lab}<g font-family="sans-serif">${o.nums}</g></svg>`}
+// ---- ステージに描く
+function drawAt(p){const sv=$('#stg');if(!sv)return;if(MODE==='bushu'){drawBu(p);return}const k=getK(CUR);const o=frame(CUR,p);
+ sv.querySelector('#pic').setAttribute('opacity',o.picO.toFixed(3));sv.querySelector('#grid').setAttribute('opacity',o.gridO.toFixed(2));sv.querySelector('#paper').setAttribute('fill',o.paper);
+ sv.querySelector('#ink').innerHTML=o.ink;sv.querySelector('#lab').innerHTML=o.lab;sv.querySelector('#nums').innerHTML=o.nums;
+ const st=Math.min(k.max,Math.ceil(p-1e-6));
+ if(MODE==='view'){updCap(st);document.querySelectorAll('.steps button').forEach((b,i)=>{b.classList.toggle('on',st===i+1);b.classList.toggle('done',st>i+1)});const hk=$('#infoK');if(hk)hk.classList.toggle('hidek',S.hide&&p<k.rv);
+  if(S.say&&st>0&&st!==LASTSAY&&Math.abs(p-Math.round(p))<1e-6){LASTSAY=st;const t=capOf(k,st,S.hide);say(t.join('。'))}}}
+function capOf(k,st,hide){const hid=hide&&st<k.rv;const nm=hid?'？':`「${k.c}」`;const rd=`${k.c}　音：${short(k.on)}　訓：${short(k.kun)}`;
+ const last=[`書き順　${k.n}画`,'赤い 線が 今 書いている 画です'];
+ if(k.mode==='pic')return [['',''],[k.f,k.t==='sho'?'この 形から どんな 字が できたかな？':'形の ない ことを、しるしで 表します'],k.c2||(k.t==='sho'?['形を 線で なぞると…','大事な ところだけを 線に します']:['しるしを つけると…','赤い 線が しるしです']),[k.rot?'むかしの字　→　たてに 立てた':'むかしの字','3000年ほど 前の 中国で、このような 形の 字が 使われました'],[`今の字　${nm}`,hid?'':rd],last][st]||['',''];
+ if(k.mode==='comb')return [['',''],[k.f,k.t==='kai'?'字と 字を 合わせると…':'意味を 表す 部分 ＋ 音を 表す 部分'],['合体！',k.h],[`今の字　${nm}`,hid?'':rd],last][st]||['',''];
+ return [['',''],[`今の字　${nm}`,hid?'':`${TY[k.t].n}　${k.f?k.f+'　':''}`+`音：${short(k.on)}　訓：${short(k.kun)}`],last][st]||['','']}
+function updCap(st){const el=$('#cap');if(!el)return;const t=capOf(getK(CUR),st,S.hide);el.innerHTML=`${esc(t[0])}<small>${esc(t[1]||'')}</small>`}
+// ---- 読み上げ
+const yomiTxt=s=>String(s||'').replace(/[()（）]/g,'').replace(/―/g,'なし');
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[「」（）()]/g,' ').replace(/　/g,'、'));u.lang='ja-JP';u.rate=.95*(S.speed>1?1.1:S.speed<1?.85:1);const v=speechSynthesis.getVoices().find(v=>/ja/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function sayInfo(c){const k=getK(c);say(`${TY[k.t].n}。音読み、${yomiTxt(k.on)}。訓読み、${yomiTxt(k.kun)}。${k.d}`)}
+// ---- 動かす
+const DUR=k=>k.mode==='comb'?[800,2000,1100,520*k.n]:k.mode==='pic'?[700,500+520*k.O.filter((x,i)=>!k.hid[i]).length,1500,1900,640*k.n]:[900,520*k.n];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const next=f=>document.hidden?setTimeout(f,16):requestAnimationFrame(f);
+const curMax=()=>MODE==='bushu'?3:getK(CUR).max;
+function animTo(t,my=++TOK){if(t<=P){P=t;drawAt(P);return Promise.resolve(true)}
+ return new Promise(res=>{let last=performance.now();const D=MODE==='bushu'?[900,1800,1400]:DUR(getK(CUR));
+  const f=()=>{if(my!==TOK)return res(false);const now=performance.now();const dt=clamp(now-last,0,250)*(+S.speed||1);last=now;const s=clamp(Math.floor(P)||0,0,D.length-1);P=Math.min(t,(+P||0)+dt/D[s]);drawAt(P);if(P>=t)return res(true);next(f)};next(f)})}
+async function playAll(){const mx=curMax(),rv=MODE==='bushu'?2:getK(CUR).rv;const my=++TOK;if(P>=mx||P<1){P=0;LASTSAY=-1;drawAt(0)}
+ for(let s=Math.floor(P)+1;s<=mx;s++){if(!await animTo(s,my))return;if(s<mx){await wait((s===rv-1||s===rv?1100:550)/S.speed+(S.say?1500:0));if(TOK!==my)return}}}
+function stop(){TOK++}
+function goStep(s){stop();if(s<=P){P=s;drawAt(P)}else animTo(s)}
+function stepBy(d){const mx=curMax();const cur=Math.ceil(P-1e-6);if(d>0&&P<cur){goStep(cur);return}
+ if(MODE==='view'&&S.pl.length&&document.body.classList.contains('present')){if(d>0&&cur>=mx){plMove(1);return}if(d<0&&cur<=1){plMove(-1);return}}
+ goStep(clamp(cur+d,1,mx))}
+// ---- 共通の部品
+function stageSVG(withPic){return `<svg id="stg" viewBox="0 0 100 100" role="img" aria-label="成り立ちのアニメーション"><rect id="paper" width="100" height="100" fill="#f6ead2"/><g id="grid" opacity="0" stroke="#d9cdb8" stroke-width=".5" stroke-dasharray="2 2"><path d="M50 0V100M0 50H100"/></g><g id="pic" opacity="0">${withPic?pic(CUR,'st'):''}</g><g id="ink" fill="none" stroke-linecap="round" stroke-linejoin="round"></g><g id="lab" font-family="'Hiragino Maru Gothic ProN',sans-serif"></g><g id="nums" font-family="sans-serif"></g></svg>`}
+const tyBadge=t=>`<span class="tyb" style="background:${TY[t].c}">${TY[t].n}</span>`;
+function gradeBar(extra=''){const n=inGr().length;return `<div class="gbar noP"><b>学年</b><div class="chips">${GR.map(g=>`<button class="chip ${S.grades.includes(g)?'on':''}" data-grade="${g}">${g}年</button>`).join('')}<button class="chip sm" data-gall="1">${S.grades.length===6?'1年だけ':'ぜんぶ'}</button></div><span class="muted small">${n}字</span>${extra}</div>`}
+const speedSel=()=>`<select class="inp" id="speed" style="width:auto">${[[.5,'ゆっくり'],[1,'ふつう'],[1.6,'はやい']].map(([v,n])=>`<option value="${v}" ${S.speed==v?'selected':''}>${n}</option>`).join('')}</select>`;
+const kbtn=(c,attr='data-open')=>`<button class="kb kfont" ${attr}="${c}" title="${esc(TY[tyOf(c)].n)}" style="border-color:${TY[tyOf(c)].c}55">${c}</button>`;
+// ---- なりたちを見る
+function pickList(){const q=SQ.trim();if(q){const hira=q.replace(/[ァ-ン]/g,s=>String.fromCharCode(s.charCodeAt(0)-96));
+  return ALL.filter(c=>c===q||q.includes(c)||(/^[ぁ-んァ-ンー]+$/.test(q)&&(KD[c][1]+'・'+KD[c][2]).replace(/[ァ-ン]/g,s=>String.fromCharCode(s.charCodeAt(0)-96)).replace(/[()]/g,'').split('・').some(y=>y.startsWith(hira)))).slice(0,120)}
+ return inGr()}
+function pickerHTML(){const L=pickList();const by=t=>L.filter(c=>tyOf(c)===t);
+ return (SQ.trim()?`<div class="pkh">さがした字（${L.length}）</div>${L.map(c=>`<button class="pk kfont ${c===S.cur?'on':''}" data-pick="${c}" style="border-bottom-color:${TY[tyOf(c)].c}">${c}</button>`).join('')||'<div class="pkh muted">見つかりません</div>'}`
+  :TORD.map(t=>{const a=by(t);return a.length?`<div class="pkh"><i style="background:${TY[t].c}"></i>${TY[t].n}（${a.length}）</div>${a.map(c=>`<button class="pk kfont ${c===S.cur?'on':''} ${modeOf(c)==='plain'?'pl':''}" data-pick="${c}">${S.hide&&c===S.cur?'？':c}</button>`).join('')}`:''}).join(''))}
+function plBar(){if(!S.pl.length)return '';const i=S.pl.indexOf(S.cur);
+ return `<div class="plbar"><b>授業プレイリスト</b><div class="pls">${S.pl.map(c=>`<button class="kfont ${c===S.cur?'on':''}" data-pick="${c}">${c}</button>`).join('')}</div><span class="plnav"><button class="btn sm ghost" data-act="plPrev" title="↑">◀ 前の字</button><span class="small muted">${i<0?'-':i+1}/${S.pl.length}</span><button class="btn sm ghost" data-act="plNext" title="↓">次の字 ▶</button><button class="btn sm ghost noP" data-act="plClear">✕ 空にする</button></span></div>`}
+function plMove(d){if(!S.pl.length)return;const i=S.pl.indexOf(S.cur);const j=i<0?0:i+d;if(j<0||j>=S.pl.length){toast(d>0?'プレイリストの さいごの字です':'プレイリストの さいしょの字です');return}S.cur=S.pl[j];save();const pres=document.body.classList.contains('present');vView();if(pres)document.body.classList.add('present')}
+function vView(){MODE='view';CUR=S.cur;const k=getK(CUR);LASTSAY=-1;const inPl=S.pl.includes(CUR);
+ const ic=inc(CUR).slice(0,30),so=sameOn(CUR).slice(0,20);
+ $('#main').innerHTML=`${gradeBar(`<input class="inp" id="sq" placeholder="字・読みで さがす" value="${esc(SQ)}" style="width:150px">`)}${plBar()}<div class="nt">
+  <div class="picker noP" id="picker">${pickerHTML()}</div>
+  <div class="stagebox">
+   <div class="stage">${stageSVG(k.mode==='pic')}</div>
+   <div class="cap" id="cap"></div>
+   <div class="steps">${k.st.map((n,i)=>`<button data-step="${i+1}">${i+1} ${n}</button>`).join('')}</div>
+   <div class="ctl"><button class="btn ghost" data-act="prev" title="前へ（←）">◀ 前</button><button class="btn main" data-act="play" title="スペース">▶ 再生</button><button class="btn ghost" data-act="next" title="次へ（→）">次 ▶</button>
+    ${speedSel()}<button class="btn ghost" data-act="sayInfo" title="読み上げ">🔊</button>
+    <button class="btn ghost exitp" data-act="present">✕ もどる</button></div>
+  </div>
+  <div class="info card"><h2><span class="bigk kfont" id="infoK">${k.c}</span><span>${tyBadge(k.t)} <span class="gb">小${k.g}</span><br><small class="muted" style="font-size:12px;font-weight:600">${esc(k.ty.s)}</small></span></h2>
+   <dl><dt>音読み</dt><dd>${esc(k.on)}</dd><dt>訓読み</dt><dd>${esc(k.kun)}</dd><dt>画数</dt><dd>${k.n}画</dd>${isComb(k)?`<dt>部品</dt><dd>${k.parts.map((pt,i)=>`<span style="color:${pcol(k,i)}">${esc(pt.l||'□')}${pt.r?`（${pt.r==='いみ'?'意味':'音'}${pt.y?'：'+esc(pt.y):''}）`:''}</span>`).join(' ＋ ')}</dd>`:''}</dl>
+   <p>${esc(k.d)}</p>
+   ${k.mode==='plain'&&(k.t==='sho'||k.t==='shi')?`<p class="small muted">この字の「もとの形」のアニメは まだ ありません。説明を 読んで、形を 想像してみよう。</p>`:''}
+   ${k.w.length?`<h3 style="margin:10px 0 4px">ことば</h3><div class="nk">${k.w.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+   ${k.nk.length?`<h3 style="margin:10px 0 4px">${isComb(k)?'なかまの字':'この字が入った字'}</h3><div class="nk">${k.nk.map(([a,b])=>`<span><b class="kfont">${esc(a)}</b>${esc(b)}</span>`).join('')}</div>`:''}
+   ${ic.length?`<h3 style="margin:10px 0 4px">「${k.c}」が 部品に なっている 字</h3><div class="kbs">${ic.map(c=>kbtn(c,'data-pick')).join('')}</div>`:''}
+   ${so.length?`<h3 style="margin:10px 0 4px">同じ「音の 部分」を もつ 字</h3><div class="kbs">${so.map(c=>kbtn(c,'data-pick')).join('')}</div>`:''}
+   <label class="ck" style="margin-top:12px"><input type="checkbox" id="hide" ${S.hide?'checked':''}> 今の字が出るまで、字をかくす（「何の字かな？」と問いかける用）</label>
+   <label class="ck"><input type="checkbox" id="say" ${S.say?'checked':''}> アニメに 合わせて 読み上げる</label>
+   <div class="row" style="margin-top:8px"><button class="btn" data-act="present">📺 大きく映す</button><button class="btn ghost" data-act="plToggle">${inPl?'− プレイリストから はずす':'＋ 授業プレイリストに 入れる'}</button></div>
+   <details class="pld"><summary>字を まとめて プレイリストに 入れる</summary><div class="row"><input class="inp" id="plin" placeholder="例：山川日月休" style="flex:1"><button class="btn sm" data-act="plAdd">入れる</button></div></details>
+   <p class="small muted">キー：スペース＝再生、←→＝前・次、↑↓＝プレイリストの前・次の字、Esc＝もどる</p></div>
+ </div>`;
+ const pk=$('#picker .pk.on');if(pk&&pk.scrollIntoView)pk.scrollIntoView({block:'nearest'});
+ P=0;drawAt(0);animTo(1)}
+// ---- 一覧
+function vList(){const L=inGr().filter(c=>S.lty.includes(tyOf(c)));
+ const card=c=>{const k=getK(c);const u='l'+ALL.indexOf(c);
+  const body=k.mode==='comb'?`<div class="tri two">${svgAt(c,1,u)}<span class="ar">→</span>${svgAt(c,3,u)}</div>`:k.mode==='pic'?`<div class="tri">${svgAt(c,1,u)}<span class="ar">→</span>${svgAt(c,3,u)}<span class="ar">→</span>${svgAt(c,4,u)}</div>`:`<div class="tri one">${svgAt(c,1,u)}</div>`;
+  return `<div class="lc" data-open="${c}">${body}<p><b class="kfont" style="font-size:20px">${c}</b> <span class="gb">小${k.g}</span>　${esc(k.mode==='comb'?k.f+'　'+(k.t==='kei'?k.h:''):k.f||k.d.slice(0,40))}</p></div>`};
+ $('#main').innerHTML=`${gradeBar(`<div class="chips">${TORD.map(t=>`<button class="chip sm ${S.lty.includes(t)?'on':''}" data-lty="${t}">${TY[t].n}</button>`).join('')}</div>`)}`+
+  (L.length>260?`<p class="muted small">字が 多いので、学年や 種類を しぼると 見やすく なります（${L.length}字）。</p>`:'')+
+  TORD.filter(t=>S.lty.includes(t)).map(t=>{const a=L.filter(c=>tyOf(c)===t);return a.length?`<div class="card"><h2 style="margin-top:0">${tyBadge(t)}　<span style="font-size:15px">${esc(TY[t].s)}（${a.length}字）</span></h2><div class="list ${t==='etc'||a.every(c=>modeOf(c)==='plain')?'small':''}">${a.map(card).join('')}</div></div>`:''}).join('')}
+// ---- クイズ（4択・10問）
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(c){const m=modeOf(c);let p=inGr().filter(x=>modeOf(x)===m);if(p.length<4)p=ALL.filter(x=>modeOf(x)===m);return p}
+const opts4=(c,pl)=>shuffle([c,...shuffle(pl.filter(x=>x!==c)).slice(0,3)]);
+function makeQuiz(){const cand=inGr().filter(c=>tyOf(c)!=='etc');if(cand.length<4){toast('字が 少なすぎます。学年を ふやしてください');return}
+ const items=shuffle(cand).slice(0,10).map(c=>{const m=modeOf(c),t=tyOf(c);const kinds=m==='pic'?(t==='sho'?['pic','old','rev','pic','old','type']:['pic','old','old','type']):m==='comb'?['parts','parts','type']:['type'];const kind=kinds[Math.floor(Math.random()*kinds.length)];
+  if(kind==='type')return {c,kind,ans:t,opts:T4};
+  return {c,kind,ans:c,opts:opts4(c,kind==='rev'?Object.keys(RAW).filter(x=>modeOf(x)==='pic'&&tyOf(x)==='sho'):pool(c))}});QZ={items,i:0,ok:0,lock:false,miss:[]};render()}
+function vQuiz(){if(!QZ){const H=S.hist.slice(-5).reverse();
+  $('#main').innerHTML=`${gradeBar()}<div class="card qbox"><h2 style="margin-top:0">なりたちクイズ（10問・4択）</h2><p>「この絵から できた字は？」「この むかしの字は？」「部品を 合わせると？」「この字の なりたちは？（象形・指事・会意・形声）」などが 出ます。<br><span class="small muted">えらんだ 学年の 字から 出ます。</span></p><button class="btn main" style="font-size:20px;padding:10px 24px" data-act="quiz">はじめる</button>${H.length?`<h3>さいきんの けっか</h3><div class="nk" style="justify-content:center">${H.map(h=>`<span>${esc(h.d)}　<b>${h.ok}</b>/10</span>`).join('')}</div>`:''}</div>`;return}
+ const q=QZ;if(q.i>=q.items.length){const msg=q.ok===10?'ぜんぶ 正解！ すごい！':q.ok>=7?'よく できました！':'もう一度 アニメーションで たしかめよう';
+  $('#main').innerHTML=`<div class="card qbox"><h2 style="margin-top:0">けっか</h2><div style="font-size:56px;font-weight:900;color:var(--a)">${q.ok}<span style="font-size:24px"> / 10</span></div><p class="qmsg">${msg}</p>${q.miss.length?`<p>まちがえた字：${[...new Set(q.miss)].map(c=>`<button class="btn sm ghost kfont" style="font-size:20px" data-open="${c}">${c}</button>`).join(' ')}</p>`:''}<div class="row" style="justify-content:center"><button class="btn main" data-act="quiz">もう一度</button><button class="btn ghost" data-act="quizEnd">おわる</button></div></div>`;return}
+ const it=q.items[q.i];
+ const head={pic:'この 絵から できた 字は どれ？',old:'この むかしの字は、今の どの字？',rev:`「${it.c}」の もとの形は どれ？`,parts:'この 部品を 合わせると、どの字？',type:`「${it.c}」の なりたちは どれ？`}[it.kind];
+ const img=it.kind==='pic'?`<div class="qimg"><svg viewBox="0 0 100 100">${pic(it.c,'q')}</svg></div>`:it.kind==='old'?`<div class="qimg">${svgAt(it.c,3,'q')}</div>`:it.kind==='parts'?`<div class="qimg">${svgAt(it.c,1,'q')}</div>`:`<div class="kfont" style="font-size:110px;line-height:1.1">${it.c}</div>`;
+ const opts=it.opts.map((c,j)=>it.kind==='rev'?`<button class="pic" data-ans="${c}"><svg viewBox="0 0 100 100">${pic(c,'o'+j)}</svg></button>`:it.kind==='type'?`<button class="tx" data-ans="${c}" style="color:${TY[c].c}">${TY[c].n}</button>`:`<button class="kfont" data-ans="${c}">${c}</button>`).join('');
+ $('#main').innerHTML=`<div class="card qbox"><div class="small muted">${q.i+1} / 10　正解 ${q.ok}</div><div class="prog"><i style="width:${q.i*10}%"></i></div><h2 style="margin:6px 0">${head}</h2>${img}<div class="qopts">${opts}</div><div class="qmsg" id="qm"></div></div>`}
+function answer(el){const q=QZ,it=q.items[q.i];if(q.lock)return;q.lock=true;const ok=el.dataset.ans===it.ans;if(ok)q.ok++;else q.miss.push(it.c);
+ el.classList.add(ok?'ok':'ng');if(!ok)document.querySelector(`[data-ans="${it.ans}"]`)?.classList.add('ok');const k=getK(it.c);
+ const why=it.kind==='type'?`${TY[k.t].n}（${k.f||TY[k.t].s}）`:`${k.f} → ${it.c}`;
+ $('#qm').innerHTML=ok?`<span style="color:var(--g)">○ 正解！　${esc(why)}</span>`:`<span style="color:var(--r)">× 正解は ${esc(why)}</span>`;
+ setTimeout(()=>{q.lock=false;q.i++;if(q.i>=q.items.length){const d=new Date();S.hist.push({d:`${d.getMonth()+1}/${d.getDate()}`,ok:q.ok});S.hist=S.hist.slice(-30);save()}render()},ok?1300:2800)}
+// ---- あてっこ（少しずつ見せて、何の字か当てる）
+const GLV=k=>isComb(k)?[1,1,1.5]:[1,2,3,3.5];   // ヒントの段階 → アニメの位置
+const GTX=k=>isComb(k)?['この 部品を 合わせると…',`ヒント：${k.h||TY[k.t].n}`,'くっつけると…']:['この 形から できた字は？',k.t==='shi'?'しるしを つけると…':'線で なぞると…','むかしの字に すると…','もう少しで 今の字！'];
+const guessable=()=>inGr().filter(c=>modeOf(c)!=='plain'&&S.gty.includes(tyOf(c)));
+function startGuess(){const list=shuffle(guessable());if(!list.length){toast('出せる字が ありません。学年や 種類を ふやしてください');return}
+ const items=list.slice(0,S.gn||list.length);GQ={items,i:0,score:0,res:[]};newG();render()}
+function newG(){const c=GQ.items[GQ.i];GQ.lv=0;GQ.done=false;GQ.got=null;GQ.opts=S.gopt?opts4(c,pool(c)):null;GQ.wrong=[]}
+const gpts=()=>Math.max(1,3-GQ.lv);
+function vGuess(){MODE='guess';if(!GQ){const H=S.ghist.slice(-5).reverse();const G=inGr().filter(c=>modeOf(c)!=='plain');
+  $('#main').innerHTML=`${gradeBar()}<div class="card qbox"><h2 style="margin-top:0">あてっこ　―　何の字に なるかな？</h2>
+   <p style="text-align:left">絵や 部品を 少しずつ 見せて、何の字に なるかを 当てます。<b>早く 当てるほど 高い 点</b>（3点 → 2点 → 1点）。大きく映して、クラスみんなで 当てっこするのにも 使えます。</p>
+   <div class="fld" style="text-align:left"><span>なりたちの種類</span><div class="chips">${T4.map(t=>`<button class="chip ${S.gty.includes(t)?'on':''}" data-gty="${t}">${TY[t].n}（${G.filter(c=>tyOf(c)===t).length}）</button>`).join('')}</div>
+   <p class="small muted" style="margin:4px 0 0">象形・指事の「絵から」の問題は、いまは 1年の 字に あります。2年から上は おもに 会意・形声（部品の 合体）です。</p></div>
+   <div class="row" style="justify-content:center;gap:16px;margin:10px 0"><label>問題の数 <select class="inp" id="gn" style="width:auto">${[[5,'5問'],[10,'10問'],[20,'20問'],[0,'ぜんぶ']].map(([v,n])=>`<option value="${v}" ${S.gn==v?'selected':''}>${n}</option>`).join('')}</select></label>
+    <div class="seg"><button class="${S.gopt?'on':''}" data-gopt="1">4択で 答える</button><button class="${S.gopt?'':'on'}" data-gopt="0">声で 答える（選択肢なし）</button></div></div>
+   <button class="btn main" style="font-size:20px;padding:10px 24px" data-act="gstart">はじめる（${guessable().length}字から）</button>
+   ${H.length?`<h3>さいきんの けっか</h3><div class="nk" style="justify-content:center">${H.map(h=>`<span>${esc(h.d)}　<b>${h.s}</b>/${h.m}点</span>`).join('')}</div>`:''}</div>`;return}
+ if(GQ.i>=GQ.items.length){const m=GQ.items.length*3;
+  $('#main').innerHTML=`<div class="card qbox"><h2 style="margin-top:0">けっか</h2><div style="font-size:56px;font-weight:900;color:var(--a)">${GQ.score}<span style="font-size:24px"> / ${m}点</span></div>
+   <div class="nk" style="justify-content:center;margin:10px 0">${GQ.res.map(r=>`<span data-open="${r.c}" style="cursor:pointer"><b class="kfont">${r.c}</b>${r.p?`${r.p}点`:'×'}</span>`).join('')}</div>
+   <div class="row" style="justify-content:center"><button class="btn main" data-act="gstart">もう一度</button><button class="btn ghost" data-act="gEnd">おわる</button></div></div>`;return}
+ CUR=GQ.items[GQ.i];const k=getK(CUR);
+ $('#main').innerHTML=`<div class="gq"><div class="ghead"><span>第${GQ.i+1}問 / ${GQ.items.length}</span><span>とくてん <span class="pts" id="gscore">${GQ.score}</span></span><button class="btn sm ghost noP" data-act="present">📺 大きく映す</button><button class="btn sm ghost exitp" data-act="present">✕ もどる</button></div>
+  <div class="prog" style="width:100%"><i style="width:${GQ.i/GQ.items.length*100}%"></i></div>
+  <div class="stage" id="gstage">${stageSVG(k.mode==='pic')}</div>
+  <div class="cap" id="gcap"></div><div class="gans" id="gans"></div>
+  ${GQ.opts?`<div class="qopts" id="gopts" style="width:100%">${GQ.opts.map(c=>`<button class="kfont" data-gans="${c}">${c}</button>`).join('')}</div>`:''}
+  <div class="ctl" id="gctl"></div></div>`;
+ P=0;drawAt(0);animTo(GLV(k)[GQ.lv]);gUpd()}
+function gUpd(){const k=getK(CUR);const L=GLV(k);
+ $('#gcap').innerHTML=GQ.done?'':`${esc(GTX(k)[GQ.lv])}<small>いま 当てると <b style="color:var(--a)">${gpts()}点</b>　${TY[k.t].n}</small>`;
+ if(GQ.done){$('#gans').innerHTML=`<span class="kfont">${k.c}</span>${GQ.got!=null?(GQ.got>0?`<span style="color:var(--g)">○ ＋${GQ.got}点</span>`:'<span style="color:var(--r)">×</span>'):''}<div class="small muted" style="font-weight:700">${esc(isComb(k)?k.f+'　'+(k.h||''):k.f)}　音：${esc(short(k.on))}　訓：${esc(short(k.kun))}</div>`}
+ const B=[];if(!GQ.done){B.push(`<button class="btn ghost" data-act="ghint" ${GQ.lv>=L.length-1?'disabled':''}>💡 ヒント</button>`);B.push(`<button class="btn main" data-act="greveal">こたえを 見る</button>`)}
+ else{if(GQ.got==null&&!GQ.opts)B.push(`<button class="btn" data-act="ghit" style="background:var(--g);color:#fff">当たった！（＋${gpts()}点）</button><button class="btn ghost" data-act="gmiss">はずれ</button>`);
+  B.push(`<button class="btn ghost" data-act="gorder">書き順を 見る</button>`);if(GQ.got!=null||GQ.opts)B.push(`<button class="btn main" data-act="gnext">つぎへ ▶</button>`)}
+ $('#gctl').innerHTML=B.join('')}
+async function gReveal(got){const k=getK(CUR);GQ.done=true;if(got!==undefined)GQ.got=got;if(GQ.opts)document.querySelectorAll('[data-gans]').forEach(b=>{b.disabled=true;if(b.dataset.gans===k.c)b.classList.add('ok')});gUpd();await animTo(k.rv)}
+function gRecord(p){GQ.got=p;GQ.score+=p;GQ.res.push({c:CUR,p});$('#gscore').textContent=GQ.score;gUpd()}
+function gAnswer(el){if(GQ.done)return;const k=getK(CUR);if(el.dataset.gans===k.c){const p=gpts();GQ.done=true;gRecord(p);gReveal(p)}
+ else{el.classList.add('ng','shake');el.disabled=true;GQ.wrong.push(el.dataset.gans);const L=GLV(k);if(GQ.lv<L.length-1){GQ.lv++;animTo(L[GQ.lv]);gUpd()}else if(GQ.wrong.length>=3){GQ.done=true;gRecord(0);gReveal(0)}}}
+// ---- 仕分けゲーム（象形・指事・会意・形声の箱に分ける）
+function startSort(){const cand=shuffle(inGr().filter(c=>tyOf(c)!=='etc'));if(!cand.length){toast('字が ありません');return}SG={items:cand.slice(0,S.sn||cand.length),i:0,res:[],lock:false};render()}
+function vSort(){MODE='sort';if(!SG){const H=(S.shist||[]).slice(-5).reverse();const L=inGr();
+  $('#main').innerHTML=`${gradeBar()}<div class="card qbox"><h2 style="margin-top:0">仕分けゲーム</h2><p style="text-align:left">出てくる 字を、<b>象形・指事・会意・形声</b>の 4つの 箱に 分けます。おわったら、箱の 中を 見て ふりかえります。</p>
+   <div class="sortbins demo">${T4.map(t=>`<div style="border-color:${TY[t].c}"><b style="color:${TY[t].c}">${TY[t].n}</b><small>${esc(TY[t].s)}</small><span class="muted small">${L.filter(c=>tyOf(c)===t).length}字</span></div>`).join('')}</div>
+   <div class="row" style="justify-content:center;margin:10px 0"><label>問題の数 <select class="inp" id="sn" style="width:auto">${[[10,'10問'],[20,'20問'],[30,'30問'],[0,'ぜんぶ']].map(([v,n])=>`<option value="${v}" ${S.sn==v?'selected':''}>${n}</option>`).join('')}</select></label></div>
+   <button class="btn main" style="font-size:20px;padding:10px 24px" data-act="sstart">はじめる</button>
+   ${H.length?`<h3>さいきんの けっか</h3><div class="nk" style="justify-content:center">${H.map(h=>`<span>${esc(h.d)}　<b>${h.ok}</b>/${h.n}</span>`).join('')}</div>`:''}</div>`;return}
+ const done=SG.i>=SG.items.length;const ok=SG.res.filter(r=>r.ok).length;
+ const bins=T4.map(t=>`<button class="sbin" data-sort="${t}" style="border-color:${TY[t].c}" ${done?'disabled':''}><b style="color:${TY[t].c}">${TY[t].n}</b><small>${esc(TY[t].s)}</small><span class="sin">${SG.res.filter(r=>r.a===t).map(r=>`<i class="kfont ${r.ok?'':'ng'}" data-open="${r.c}" title="${r.ok?'':'正しくは '+TY[r.t].n}">${r.c}</i>`).join('')}</span></button>`).join('');
+ if(done){$('#main').innerHTML=`<div class="card qbox" style="max-width:900px"><h2 style="margin-top:0">けっか　${ok} / ${SG.items.length}</h2><p class="small muted">赤い字は まちがえた字。字を おすと なりたちが 見られます。</p><div class="sortbins">${bins}</div>
+   ${SG.res.some(r=>!r.ok)?`<h3>まちがえた字の 正しい 箱</h3><div class="nk" style="justify-content:center">${SG.res.filter(r=>!r.ok).map(r=>`<span data-open="${r.c}" style="cursor:pointer"><b class="kfont">${r.c}</b>${TY[r.t].n}</span>`).join('')}</div>`:''}
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn main" data-act="sstart">もう一度</button><button class="btn ghost" data-act="sEnd">おわる</button></div></div>`;return}
+ const c=SG.items[SG.i];const k=getK(c);
+ $('#main').innerHTML=`<div class="card qbox" style="max-width:900px"><div class="ghead"><span>${SG.i+1} / ${SG.items.length}</span><span>正解 <b class="pts">${ok}</b></span><button class="btn sm ghost noP" data-act="present">📺 大きく映す</button><button class="btn sm ghost exitp" data-act="present">✕ もどる</button></div>
+  <div class="prog"><i style="width:${SG.i/SG.items.length*100}%"></i></div>
+  <div class="scard kfont" id="scard">${c}</div><div class="small muted">${esc(short(k.on,2))}　${esc(short(k.kun,2))}</div>
+  <div class="qmsg" id="sm"></div><div class="sortbins">${bins}</div></div>`}
+function sAnswer(t){if(!SG||SG.lock||SG.i>=SG.items.length)return;const c=SG.items[SG.i];const k=getK(c);const ok=k.t===t;SG.lock=true;SG.res.push({c,a:t,t:k.t,ok});
+ $('#sm').innerHTML=ok?`<span style="color:var(--g)">○ ${TY[k.t].n}！　${esc(k.f||'')}</span>`:`<span style="color:var(--r)">× 正しくは ${TY[k.t].n}　${esc(k.f||'')}</span>`;
+ const card=$('#scard');if(card)card.classList.add(ok?'okc':'ngc');
+ setTimeout(()=>{SG.lock=false;SG.i++;if(SG.i>=SG.items.length){const d=new Date();S.shist=(S.shist||[]).concat({d:`${d.getMonth()+1}/${d.getDate()}`,ok:SG.res.filter(r=>r.ok).length,n:SG.items.length}).slice(-30);save()}render()},ok?900:2200)}
+// ---- 部首の変身（水 → 氵 → 海）
+function buData(i){const b=BU[i];return {base:b[0],name:b[1],yb:b[2],mean:b[3],ex:b[4],ids:b[5],list:b[6]}}
+function drawBu(p){const sv=$('#stg');if(!sv)return;const b=buData(S.bu),B=getK(b.base),E=getK(b.ex);const nt=b.ids.length,ns=B.n;
+ const src=j=>nt>1?Math.round(j*(ns-1)/(nt-1)):0;const used=new Set(b.ids.map((_,j)=>src(j)));const ACC='#c2410c';
+ let ink='',lab='';const m=p<1?0:ease(clamp(p-1)),a=ease(clamp(p)),r=p<2?0:ease(clamp(p-2));
+ if(m<=0)B.D.forEach(d=>ink+=`<path d="${d}" stroke="${mixC(NOWC,ACC,0)}" stroke-width="${B.sw}" opacity="${a.toFixed(2)}"/>`);
+ else{B.D.forEach((d,i)=>{if(!used.has(i))ink+=`<path d="${d}" stroke="${NOWC}" stroke-width="${B.sw}" opacity="${(1-m).toFixed(2)}"/>`});
+  b.ids.forEach((ti,j)=>{const S0=B.M[src(j)],T=E.M[ti];const d=m>=1?E.D[ti]:dOf(S0.map((q,u)=>[mix(q[0],T[u][0],m),mix(q[1],T[u][1],m)]));ink+=`<path d="${d}" stroke="${mixC(NOWC,ACC,m)}" stroke-width="${mix(B.sw,E.sw,m).toFixed(2)}"/>`})}
+ if(r>0)E.D.forEach((d,i)=>{if(!b.ids.includes(i))ink+=`<path d="${d}" stroke="${mixC('#d6d3d1',NOWC,r)}" stroke-width="${E.sw}" opacity="${r.toFixed(2)}"/>`});
+ sv.querySelector('#paper').setAttribute('fill','#fffdf8');sv.querySelector('#grid').setAttribute('opacity',(.9).toString());sv.querySelector('#ink').innerHTML=ink;sv.querySelector('#lab').innerHTML=lab;sv.querySelector('#nums').innerHTML='';
+ const st=Math.min(3,Math.ceil(p-1e-6));const t=[['',''],[`もとの字「${b.base}」`,`${b.mean}を 表す 字`],[`「${b.base}」→「${b.name}」（${b.yb}）`,'字の 部品に なると、形が かわります'],[`「${b.name}」が 入った 字「${b.ex}」`,`「${b.name}」の 字は、${b.mean}に かんけいが あります`]][st]||['',''];
+ const el=$('#cap');if(el)el.innerHTML=`${esc(t[0])}<small>${esc(t[1])}</small>`;document.querySelectorAll('.steps button').forEach((x,i)=>{x.classList.toggle('on',st===i+1);x.classList.toggle('done',st>i+1)})}
+function vBushu(){MODE='bushu';if(!BU[S.bu])S.bu=0;const b=buData(S.bu);
+ $('#main').innerHTML=`<div class="nt">
+  <div class="picker bupk noP">${BU.map((x,i)=>`<button class="pk bu ${i===S.bu?'on':''}" data-bu="${i}"><span class="kfont">${x[0]}</span><small>→</small><span class="kfont" style="color:#c2410c">${x[1]}</span></button>`).join('')}</div>
+  <div class="stagebox"><div class="stage">${stageSVG(false)}</div><div class="cap" id="cap"></div>
+   <div class="steps">${['もとの字','変身','字の中で'].map((n,i)=>`<button data-step="${i+1}">${i+1} ${n}</button>`).join('')}</div>
+   <div class="ctl"><button class="btn ghost" data-act="prev">◀ 前</button><button class="btn main" data-act="play">▶ 再生</button><button class="btn ghost" data-act="next">次 ▶</button>${speedSel()}<button class="btn ghost exitp" data-act="present">✕ もどる</button></div></div>
+  <div class="info card"><h2><span class="bigk kfont">${b.name}</span><span>${esc(b.yb)}<br><small class="muted" style="font-size:12px">もとの字「${b.base}」・${esc(b.mean)}に かんけい</small></span></h2>
+   <p>「${b.base}」は、字の 部品に なると「${b.name}」の 形に なります。「${b.name}」（${esc(b.yb)}）が 入った 字は、${esc(b.mean)}に かんけいの ある 意味を もつ ことが 多いです。</p>
+   <h3 style="margin:10px 0 4px">「${b.name}」が 入った 字（小学校）</h3><div class="kbs">${b.list.map(c=>kbtn(c)).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" data-act="present">📺 大きく映す</button></div></div></div>`;
+ P=0;drawAt(0);animTo(1)}
+// ---- 印刷
+function printList(){if(S.psrc==='pl')return S.pl.slice();if(S.psrc==='txt')return [...new Set([...S.ptxt].filter(c=>KD[c]))];return inGr()}
+function vPrint(){MODE='print';const L=printList();
+ $('#main').innerHTML=`${gradeBar()}<div class="card" style="max-width:820px;margin:0 auto"><h2 style="margin-top:0">プリントを 作る</h2>
+  <div class="fld"><span>どの字で 作る？</span><div class="seg">${[['grade','えらんだ 学年の 字'],['pl','授業プレイリスト（'+S.pl.length+'字）'],['txt','字を 入れる']].map(([v,n])=>`<button class="${S.psrc===v?'on':''}" data-psrc="${v}">${n}</button>`).join('')}</div></div>
+  ${S.psrc==='txt'?`<div class="fld"><span>字（つづけて 入れる）</span><input class="inp" id="ptxt" value="${esc(S.ptxt)}" placeholder="例：山川休林花"></div>`:''}
+  <div class="fld"><span>プリントの 種類</span><div class="pkinds">${[['card','成り立ちカード','1枚に 6字。絵や 部品 → 今の字・読み・説明'],['guess','あてっこプリント','絵や 部品を 見て、何の字か 書く。答えは さいごの ページ'],['sort','仕分けプリント','字を 象形・指事・会意・形声に 分ける。答えつき'],['order','書き順プリント','書き順の 番号と、なぞり・れんしゅうの ます']].map(([v,n,d])=>`<button class="${S.pk===v?'on':''}" data-pk="${v}"><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
+  <p>${L.length}字　${L.length>60?'<span class="muted small">（多いと 印刷に 時間が かかります）</span>':''}</p>
+  <div class="kbs" style="max-height:120px;overflow:auto">${L.slice(0,200).map(c=>`<span class="kfont" style="font-size:20px;margin:0 2px">${c}</span>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn main" data-act="doPrint" ${L.length?'':'disabled'}>🖨 印刷する</button></div></div>`}
+function doPrint(){const L=printList();if(!L.length)return;const T='<div class="pt">漢字の 成り立ち</div>';const box='<div class="pbox"></div>';
+ const css=`<style>.pp{page-break-after:always}.pp:last-child{page-break-after:auto}.pt{font-weight:800;font-size:15pt;margin-bottom:4mm;display:flex;justify-content:space-between}.pt small{font-size:10pt;font-weight:400}
+ .pcards{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.pc{border:1px solid #999;border-radius:3mm;padding:3mm;height:82mm;box-sizing:border-box;overflow:hidden}.pc .im{display:flex;align-items:center;gap:1mm}.pc svg{width:28mm;height:28mm;border:1px solid #ccc;border-radius:2mm}.pc .ar{font-weight:900;color:#777}
+ .pc .k{font-family:"YuKyokasho","Yu Kyokasho","Hiragino Mincho ProN",serif;font-size:30pt;line-height:1}.pc .ty{display:inline-block;border:1px solid #333;border-radius:2mm;padding:0 2mm;font-size:9pt;margin-left:2mm;vertical-align:middle}.pc p{font-size:9.5pt;margin:1.5mm 0;line-height:1.45}
+ .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.pq{border:1px solid #999;border-radius:2mm;padding:2mm;text-align:center}.pq svg{width:100%;aspect-ratio:1}.pbox{width:20mm;height:20mm;border:1.5px solid #333;margin:2mm auto 0;background:linear-gradient(#bbb,#bbb) center/100% .3px no-repeat,linear-gradient(90deg,#bbb,#bbb) center/.3px 100% no-repeat}
+ .ps{display:flex;flex-wrap:wrap;gap:2mm;font-family:"YuKyokasho","Hiragino Mincho ProN",serif;font-size:22pt;margin-bottom:5mm}.ps span{border:1px solid #999;border-radius:1.5mm;padding:0 2mm}.stab{width:100%;border-collapse:collapse}.stab td,.stab th{border:1px solid #333;padding:2mm;vertical-align:top;width:25%}.stab td{height:60mm;font-family:"YuKyokasho","Hiragino Mincho ProN",serif;font-size:20pt}
+ .po{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.po>div{border:1px solid #999;border-radius:2mm;padding:2mm}.po svg{width:100%;aspect-ratio:1}.prac{display:flex;gap:1mm;margin-top:1mm}.prac i{flex:1;aspect-ratio:1;border:1px solid #666;background:linear-gradient(#ccc,#ccc) center/100% .3px no-repeat,linear-gradient(90deg,#ccc,#ccc) center/.3px 100% no-repeat;position:relative}.prac i.tr span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"YuKyokasho","Hiragino Mincho ProN",serif;font-size:26pt;color:#ccc}
+ .ans{font-size:12pt;line-height:2}.ans b{font-family:"YuKyokasho","Hiragino Mincho ProN",serif;font-size:16pt}</style>`;
+ const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};let h=css;
+ if(S.pk==='card'){chunk(L,6).forEach((g,pi)=>{h+=`<div class="pp"><div class="pt">漢字の 成り立ち カード<small>${pi+1}</small></div><div class="pcards">${g.map(c=>{const k=getK(c);const u='p'+ALL.indexOf(c);
+   const im=k.mode==='pic'?`${svgAt(c,1,u)}<span class="ar">→</span>${svgAt(c,3,u)}<span class="ar">→</span>${svgAt(c,4,u)}`:k.mode==='comb'?`${svgAt(c,1,u)}<span class="ar">→</span>${svgAt(c,3,u)}`:svgAt(c,2,u);
+   return `<div class="pc"><div class="im">${im}</div><div style="margin-top:2mm"><span class="k">${c}</span><span class="ty">${TY[k.t].n}</span> <small>小${k.g}・${k.n}画</small></div><p>音：${esc(k.on)}　訓：${esc(k.kun)}</p><p>${esc(k.d)}</p></div>`}).join('')}</div></div>`})}
+ else if(S.pk==='guess'){const G=L.filter(c=>modeOf(c)!=='plain');if(!G.length){toast('絵や 部品の ある 字（象形・指事の1年の字、会意・形声）を えらんでください');return}
+  chunk(G,16).forEach((g,pi)=>{h+=`<div class="pp"><div class="pt">何の 字に なるかな？<small>名前（　　　　　　　　）</small></div><div class="pg">${g.map((c,i)=>`<div class="pq"><b>${pi*16+i+1}</b>${modeOf(c)==='pic'?`<svg viewBox="0 0 100 100">${pic(c,'g'+ALL.indexOf(c))}</svg>`:svgAt(c,1,'g'+ALL.indexOf(c))}${box}</div>`).join('')}</div></div>`});
+  h+=`<div class="pp"><div class="pt">こたえ</div><div class="ans">${G.map((c,i)=>`${i+1}. <b>${c}</b>（${TY[tyOf(c)].n}）`).join('　')}</div></div>`}
+ else if(S.pk==='sort'){const G=L.filter(c=>tyOf(c)!=='etc');chunk(G,24).forEach((g,pi)=>{h+=`<div class="pp"><div class="pt">漢字の 仕分け<small>名前（　　　　　　　　）</small></div><p>つぎの 字を、なりたちで 4つに 分けて 書きましょう。</p><div class="ps">${shuffle(g).map(c=>`<span>${c}</span>`).join('')}</div>
+   <table class="stab"><tr>${T4.map(t=>`<th>${TY[t].n}<br><small>${esc(TY[t].s)}</small></th>`).join('')}</tr><tr>${T4.map(()=>'<td></td>').join('')}</tr></table></div>`;
+   h+=`<div class="pp"><div class="pt">こたえ（仕分け ${pi+1}）</div><table class="stab"><tr>${T4.map(t=>`<th>${TY[t].n}</th>`).join('')}</tr><tr>${T4.map(t=>`<td>${g.filter(c=>tyOf(c)===t).join(' ')}</td>`).join('')}</tr></table></div>`})}
+ else{chunk(L,9).forEach((g,pi)=>{h+=`<div class="pp"><div class="pt">書き順れんしゅう<small>名前（　　　　　　　　）</small></div><div class="po">${g.map(c=>{const k=getK(c);return `<div>${svgAt(c,k.max,'o'+ALL.indexOf(c))}<div class="prac"><i class="tr"><span>${c}</span></i><i class="tr"><span>${c}</span></i><i></i><i></i></div><small>${k.n}画　${esc(short(k.on,2))}／${esc(short(k.kun,2))}</small></div>`}).join('')}</div></div>`})}
+ printHTML(h,'A4 portrait','10mm')}
+// ---- まとめ
+const TABS=[['view','なりたちを見る'],['guess','あてっこ'],['sort','仕分け'],['bushu','部首の変身'],['list','一覧'],['quiz','クイズ'],['print','印刷']];
+function render(){stop();if('speechSynthesis' in window)speechSynthesis.cancel();MODE=S.tab;$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
+ $('#hdrR').innerHTML='';({view:vView,guess:vGuess,sort:vSort,bushu:vBushu,list:vList,quiz:vQuiz,print:vPrint})[S.tab]()}
+function present(on){document.body.classList.toggle('present',on);if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function addPl(cs){const add=[...new Set([...cs].filter(c=>KD[c]&&!S.pl.includes(c)))];S.pl=S.pl.concat(add);save();return add.length}
+const ACT={play:()=>playAll(),next:()=>stepBy(1),prev:()=>stepBy(-1),quiz:()=>makeQuiz(),quizEnd:()=>{QZ=null;render()},present:()=>present(!document.body.classList.contains('present')),
+ sayInfo:()=>sayInfo(CUR),
+ plToggle:()=>{if(S.pl.includes(S.cur))S.pl=S.pl.filter(c=>c!==S.cur);else S.pl.push(S.cur);save();vView()},
+ plAdd:()=>{const v=$('#plin').value;const n=addPl(v);toast(n?`${n}字 入れました`:'入れられる字が ありません（小学校の字だけ）');vView()},
+ plPrev:()=>plMove(-1),plNext:()=>plMove(1),
+ plClear:async()=>{if(await confirmBox('授業プレイリストを 空に しますか？')){S.pl=[];save();vView()}},
+ gstart:()=>startGuess(),gEnd:()=>{GQ=null;render()},
+ ghint:()=>{const L=GLV(getK(CUR));if(GQ.lv<L.length-1){GQ.lv++;animTo(L[GQ.lv]);gUpd()}},
+ greveal:()=>{if(GQ.opts){gRecord(0);gReveal(0)}else gReveal()},
+ ghit:()=>gRecord(gpts()),gmiss:()=>gRecord(0),
+ gorder:()=>{animTo(getK(CUR).max)},
+ gnext:()=>{if(GQ.got==null)gRecord(0);GQ.i++;if(GQ.i>=GQ.items.length){const d=new Date();S.ghist.push({d:`${d.getMonth()+1}/${d.getDate()}`,s:GQ.score,m:GQ.items.length*3});S.ghist=S.ghist.slice(-30);save()}else newG();render()},
+ sstart:()=>startSort(),sEnd:()=>{SG=null;render()},
+ doPrint:()=>doPrint()};
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();if(S.tab!=='quiz')QZ=null;if(S.tab!=='sort')SG=null;render();return}
+ if(el=t.closest('[data-grade]')){const g=+el.dataset.grade;S.grades=S.grades.includes(g)?S.grades.filter(x=>x!==g):[...S.grades,g].sort();if(!S.grades.length)S.grades=[g];save();render();return}
+ if(el=t.closest('[data-gall]')){S.grades=S.grades.length===6?[1]:GR.slice();save();render();return}
+ if(el=t.closest('[data-pick]')){S.cur=el.dataset.pick;save();const pres=document.body.classList.contains('present');if(S.tab!=='view'){S.tab='view';render()}else vView();if(pres)document.body.classList.add('present');return}
+ if(el=t.closest('[data-open]')){S.cur=el.dataset.open;S.tab='view';QZ=null;GQ=null;SG=null;save();render();return}
+ if(el=t.closest('[data-step]')){goStep(+el.dataset.step);return}
+ if(el=t.closest('[data-ans]')){answer(el);return}
+ if(el=t.closest('[data-gans]')){gAnswer(el);return}
+ if(el=t.closest('[data-sort]')){sAnswer(el.dataset.sort);return}
+ if(el=t.closest('[data-bu]')){S.bu=+el.dataset.bu;save();vBushu();return}
+ if(el=t.closest('[data-gty]')){const v=el.dataset.gty;S.gty=S.gty.includes(v)?S.gty.filter(x=>x!==v):[...S.gty,v];save();render();return}
+ if(el=t.closest('[data-lty]')){const v=el.dataset.lty;S.lty=S.lty.includes(v)?S.lty.filter(x=>x!==v):[...S.lty,v];save();render();return}
+ if(el=t.closest('[data-gopt]')){S.gopt=el.dataset.gopt==='1';save();render();return}
+ if(el=t.closest('[data-psrc]')){S.psrc=el.dataset.psrc;save();render();return}
+ if(el=t.closest('[data-pk]')){S.pk=el.dataset.pk;save();render();return}
+ if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='speed'){S.speed=+t.value;save()}if(t.id==='gn'){S.gn=+t.value;save()}if(t.id==='sn'){S.sn=+t.value;save()}if(t.id==='ptxt'){S.ptxt=t.value;save();render()}
+ if(t.id==='hide'){S.hide=t.checked;save();const p=P;vView();stop();P=p;drawAt(P)}if(t.id==='say'){S.say=t.checked;save();if(S.say)sayInfo(CUR);else speechSynthesis.cancel()}});
+document.addEventListener('input',e=>{if(e.target.id==='sq'){SQ=e.target.value;const pk=$('#picker');if(pk)pk.innerHTML=pickerHTML()}});
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='Escape'&&document.body.classList.contains('present')){present(false);return}
+ if(S.tab==='view'||S.tab==='bushu'){if(e.key===' '){e.preventDefault();playAll()}else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();stepBy(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stepBy(-1)}
+  else if(S.tab==='view'&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&S.pl.length){e.preventDefault();plMove(e.key==='ArrowDown'?1:-1)}}
+ else if(S.tab==='guess'&&GQ&&GQ.i<GQ.items.length){if(e.key===' '){e.preventDefault();GQ.done?ACT.gnext():ACT.ghint()}else if(e.key==='Enter'&&!GQ.done){e.preventDefault();ACT.greveal()}}
+ else if(S.tab==='sort'&&SG&&SG.i<SG.items.length){const i='1234'.indexOf(e.key);if(i>=0)sAnswer(T4[i])}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('present')});
+render();registerSW();
+</script>
+</body>
+</html>
